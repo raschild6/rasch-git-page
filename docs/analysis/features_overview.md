@@ -430,8 +430,8 @@ Beyond commit messages:
 
 **What it does:**
 - **One click from a branch:** right-click any branch (in the sidebar or on the graph) → **Open in New Worktree**. The branch is checked out in a second folder next to the repository and opens in its own tab, right beside the repository's tab and in the same group. A remote branch gets a local branch that tracks it. Your current work stays exactly where it is — review a pull request or fix an urgent bug, then close the tab.
-- **New Worktree…** for more control: an existing branch or a new one from any starting point, the folder (a sensible default, or Browse), open it in a tab or not, and initialise its submodules.
-- **At a glance:** repositories with worktrees get a **WORKTREES** section in the sidebar — each one with its branch and folder, marked *current*, *main*, *locked* or *missing* (folder deleted by hand). Open it in a tab, its folder or a terminal; lock it (e.g. on a removable drive), prune missing ones, or remove one — with a confirmation, and never silently discarding uncommitted changes.
+- **New Worktree…** for more control: an existing branch, a new one from any starting point, or **detached** at a tag or commit (to look at or build an old version); the folder (a sensible default, or Browse) and where new worktrees go from now on; open it in a tab or not, and initialise its submodules.
+- **At a glance:** repositories with worktrees get a **WORKTREES** section in the sidebar (or every repository, with **Repository → Worktrees → Always Show in the Sidebar**) — each one with its branch and folder, marked *current*, *main*, *locked* or *missing* (folder deleted by hand). Open it in a tab, its folder or a terminal; lock it (e.g. on a removable drive), prune missing ones, or remove one — with a confirmation, and never silently discarding uncommitted changes.
 - **No "already checked out" surprises:** a branch can be checked out in only one worktree, so branches used elsewhere are marked in the sidebar and in the graph's tooltips, and **Checkout** becomes **Switch to Its Worktree**, which jumps to that tab.
 - **Everything stays in step:** a commit made in one worktree shows in the others' graphs right away; fetch, pull and push of worktrees of one repository never collide; undo refuses to move a branch another worktree is using; tab titles read "repository · folder".
 
@@ -482,7 +482,7 @@ Beyond commit messages:
 
 **In one line:** Up to four repositories side by side in one window, each one live. *Beta: its look and the way panes are managed may still change.*
 
-**What it does:** Right-click a tab and choose **Split Right** or **Split Down**, or drag a tab to the edge of a pane, to see two, three or four repositories at once — each pane with its own tabs, graph, changes and diffs. Every pane keeps checking for changes and, with auto fetch, stays up to date. The pane you click (or reach with **Ctrl+Alt+←/→**) is the current repository: the toolbar, menus, undo / redo and shortcuts act on it, and it is marked with a coloured border. The other panes show their own progress and messages in a slim strip at the top, so a background job never overwrites what you are looking at. Drag tabs between panes, or use **Move to Pane**; **Open Side by Side** on a tab group lays out its repositories in one click. Panels are trimmed automatically to fit the narrower panes, and the whole layout comes back at the next start.
+**What it does:** Right-click a tab and choose **Split Right** or **Split Down** (or press **Ctrl+\** / **Ctrl+Shift+\**), or drag a tab to the edge of a pane, to see two, three or four repositories at once — each pane with its own tabs, graph, changes and diffs. Every pane keeps checking for changes and, with auto fetch, stays up to date. The pane you click (or reach with **Ctrl+Alt+←/→**) is the current repository: the toolbar, menus, undo / redo and shortcuts act on it, and it is marked with a coloured border. The other panes show their own progress and messages in a slim strip at the top, so a background job never overwrites what you are looking at. Drag tabs between panes, or use **Move to Pane**; **Open Side by Side** on a tab group lays out its repositories in one click. Panels are trimmed automatically to fit the narrower panes, and the whole layout comes back at the next start.
 
 **Why it's different:**
 - Most Git GUIs show one repository at a time; comparing two means two windows, or switching tabs back and forth.
@@ -620,7 +620,7 @@ Scheduled work waits for your own operations, and each change can be undone. A r
 
 **What it does:**
 - **Clone from your account:** *File → Clone…* has a tab for each GitHub or GitLab account you are signed in to, listing your repositories, your organisations' and the ones you starred, with a filter that also searches the whole host from three letters. Private repositories and forks are marked, with their last push.
-- **Choose how:** HTTPS or SSH in one click (a pasted URL is converted too), a remembered destination folder with the name filled in for you, and options for a single branch, a shallow clone (latest commit only) and submodules. Problems — such as a folder that already exists — are shown before anything starts.
+- **Choose how:** HTTPS or SSH in one click (a pasted URL is converted too), a remembered destination folder with the name filled in for you, and options for a single branch, a shallow clone (latest commit only) and submodules. Started shallow and need the rest later? **Repository → Fetch Full History…** downloads the older commits and every branch. Problems — such as a folder that already exists — are shown before anything starts.
 - **Fork & Clone:** for a repository you don't own, one button forks it into your account, clones your fork and adds the original as *upstream*; the default branch can stay in sync with the original while your pushes go to your fork.
 - **Fork a repository you already have open:** *Repository → Fork on GitHub…* (or GitLab) forks it into your account or an organisation, makes the fork your *origin* and the original *upstream*, and can send the current branch's pushes to the fork. Pull requests then go to the original project.
 - **Remote shortcuts:** right-click a remote to copy its URL (without any stored password) or the other protocol's URL, open the project on its website, or fork it.
@@ -894,6 +894,7 @@ Scheduled work waits for your own operations, and each change can be undone. A r
 | Ctrl+Shift+F | Deep Search: a file, or text in every branch or in the history |
 | Ctrl+B / Ctrl+H | Blame / File History of the file in the diff viewer |
 | ↑ / ↓ | Previous / next commit in the graph |
+| Ctrl+\ / Ctrl+Shift+\ | Split view: split the current repository to the right / down |
 | Ctrl+Alt+→ / Ctrl+Alt+← | Split view: focus the next / previous pane |
 | Ctrl+Plus / Ctrl+Minus / Ctrl+0 | Interface larger / smaller / back to 100% (after a restart) |
 | Enter / Shift+Enter | Next / previous search match |
