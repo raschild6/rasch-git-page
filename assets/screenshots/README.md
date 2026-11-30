@@ -22,6 +22,8 @@
 | `conflict-editor.png` | Three-pane conflict editor (ours / theirs / result) | 8 |
 | `branch-tree-remote-menu.png` | Remote menu: switch HTTPS ↔ SSH, choose SSH key | 15, 24 |
 | `tab-groups.png` | Group row above the repository tabs (slim chips with colour and count) and the card of a group: its repositories, the hidden one, Collapse / Show all | 5 |
+| `tab-hover-card.png` | Resting the pointer on a repository tab: its card with folder, branch, group and local changes | 5 |
+| `go-to-repository.png` | View → Go to Repository (Ctrl+P): open repositories by group, hidden ones included, filtered by "lum" | 5 |
 | `group-menu.png` | Right-click on a group: collapse / expand, tick the tabs to show | 5 |
 | `hidden-tabs-menu.png` | View → Hidden Tabs: hidden tabs by group, one click brings a tab back | 5 |
 | `tab-context-menu.png` | Repository tab menu: *Reload Repository*, *Hide Tab*, group entries | 5 |
