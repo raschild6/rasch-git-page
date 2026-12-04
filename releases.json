@@ -1,5 +1,399 @@
 [
   {
+    "version": "1.0.11",
+    "tag": "v1.0.11",
+    "date": "2026-12-04",
+    "downloads": {
+      "windows": "https://github.com/raschild6/rasch-git-page/releases/download/v1.0.11/RaschildGitManager-1.0.11-windows-x64-setup.exe",
+      "macos": "https://github.com/raschild6/rasch-git-page/releases/download/v1.0.11/RaschildGitManager-1.0.11-macos-arm64.dmg",
+      "linux": "https://github.com/raschild6/rasch-git-page/releases/download/v1.0.11/RaschildGitManager-1.0.11-linux-x86_64.AppImage",
+      "linux-deb": "https://github.com/raschild6/rasch-git-page/releases/download/v1.0.11/raschild-git-manager_1.0.11-1_amd64.deb",
+      "linux-rpm": "https://github.com/raschild6/rasch-git-page/releases/download/v1.0.11/raschild-git-manager-1.0.11-1.x86_64.rpm"
+    },
+    "changelog": {
+      "New Features": [
+        "Fetch Full History: A shallow clone can download the rest of its history and every branch from Repository → Fetch Full History."
+      ],
+      "Bug Fixes": [
+        "Linux: start in X11 sessions: On recent distributions such as Fedora 45 the app no longer crashes at start in an X11 or XWayland session; the packages now use the system's keyboard library.",
+        "macOS: programs installed with Homebrew are found: Opened from the Dock, the app now uses the same PATH as your terminal, so Git LFS, gpg and Homebrew's git work as they do there.",
+        "Git-flow uses the team's develop branch: Initialising git-flow in a fresh clone now creates develop from the remote's develop (and tracks it), not from main; you can pick another starting branch.",
+        "Git LFS files recognised like Git does: Files in folders with spaces, and patterns such as folder/*.psd, are now matched exactly as Git matches them, so their badges and LFS actions are right.",
+        "Bisect limited to paths counts the right commits: The banner's commits and steps left now count only the commits that touch the chosen paths.",
+        "Rebase: a commit that became empty: The banner now says so and offers Keep Empty Commit or Leave It Out; Continue used to drop the commit without saying.",
+        "Deleting remote branches without Git LFS: Clean Up Branches and Delete no longer fail when Git LFS left its hooks in a repository but isn't installed.",
+        "Clean Up Branches follows the chosen base: Picking another branch in Merged into now ticks the branches merged into it; main, dev and other long-lived branches are never ticked.",
+        "CI status updates while the checks run: The checks of the selected commit or your last push now refresh every 15 seconds while they run, and as soon as you return to the app.",
+        "Linux: the window groups under its menu icon on X11",
+        "Linux: saving an account no longer hangs without a keyring",
+        "Normal spacing in the Custom Toolbar Buttons list on Linux",
+        "Deep Search finds text at a tag of a tag",
+        "Deep Search: a working-tree result opens the file at its line",
+        "Cherry-pick Abort restores files with quotes in their name",
+        "Stash diff of a file with brackets in its name",
+        "Worktrees of bare repositories and submodules are recognised",
+        "{version} ignores feature branches named like a version",
+        "End Bisect First goes on with the checkout you asked for",
+        "A sign-in prompt shows its repository even when its tab is hidden",
+        "Fetch Full History keeps the clone as it was when the download fails",
+        "Optimize Repositories no longer shows a stopped file watcher as running",
+        "Opening an older version of a file with brackets in its name no longer opens an empty file"
+      ],
+      "Improvements": [
+        "New Worktree: detached and default folder: Check out a tag or commit in its own folder without a branch, and choose where new worktrees go; Repository → Worktrees can always show the sidebar section.",
+        "Deep Search in tags and uncommitted files: Text in branches can also search your tags, or the files on disk as they are now, changes and new files included.",
+        "Choose which LFS files to download: When large files weren't downloaded, Show Files on the banner lists them with their size; download only the ones you need.",
+        "Bisect only the commits that touch some files: Start Bisect can limit the search to some files or folders; checking out a branch during a bisect now asks first.",
+        "Link an issue by its title: Link to Another Issue now finds issues by words of their title as you type, not only by number.",
+        "Revert several commits at once: Select commits in the graph and right-click → Revert N Commits: each gets its own revert commit, and one Undo takes them all back.",
+        "Create a pull request right after pushing: After you push a new branch, a bar above the graph offers Create Pull Request in one click; it also offers to unlock LFS files you just pushed.",
+        "Shortcuts for Split View and Interactive Rebase: Ctrl+\\ splits the current repository to the right, Ctrl+Shift+\\ splits it down; Ctrl+Shift+R opens Interactive Rebase for the current branch.",
+        "Fetch first when finishing a git-flow branch: Tick Fetch first in the Finish dialog: develop (and main for a release) are brought up to date with the remote before the merges.",
+        "Clone into a tab group: Clone → Options → Open in group puts the new repository straight into a group, the current tab's group by default.",
+        "Group all ungrouped repositories at once: Right-click the Ungrouped chip → Create Group with All… or Move All to Group to put every repository in no group into a new or existing group.",
+        "Message titles on macOS: Every message now shows its title as a bold first line on macOS, where the title bar of a message stays empty.",
+        "Interactive Rebase onto another branch: Pick a branch, tag or commit in the dialog's Onto field to move your commits on top of it, editing them in the same run.",
+        "Run a command in each submodule: Right-click SUBMODULES or use Repository → Submodules → Run Command in Each Submodule…; nested submodules too, with the output in the window.",
+        "Missing Git LFS or gpg: When git needs a program that isn't installed, the app says which actions it affects and how to install it (with Homebrew on macOS in one click).",
+        "Image diff shows how much an image grew or shrank",
+        "Image diff updates when you save the image again",
+        "Interactive Rebase from the sidebar's current branch",
+        "A failed commit signature opens Commit Signing in one click",
+        "Start a branch from an issue on any base",
+        "Moved files in a stash show where they came from",
+        "Lockable patterns from Track with Git LFS, and a warning before committing files locked by others",
+        "{version} follows custom git-flow release branch names",
+        "Progress bar while signing in to GitHub",
+        "Worktree tabs have their own icon",
+        "Split view focuses the pane a sign-in or conflict prompt is about",
+        "Deep Search remembers its options and opens a result's version in another program",
+        "Image diff opens the staged, ours and theirs versions in another program"
+      ]
+    },
+    "notes": [
+      {
+        "kind": "fix",
+        "level": 3,
+        "title": "Linux: start in X11 sessions",
+        "text": "On recent distributions such as Fedora 45 the app no longer crashes at start in an X11 or XWayland session; the packages now use the system's keyboard library."
+      },
+      {
+        "kind": "fix",
+        "level": 3,
+        "title": "macOS: programs installed with Homebrew are found",
+        "text": "Opened from the Dock, the app now uses the same PATH as your terminal, so Git LFS, gpg and Homebrew's git work as they do there."
+      },
+      {
+        "kind": "new",
+        "level": 2,
+        "title": "Fetch Full History",
+        "text": "A shallow clone can download the rest of its history and every branch from Repository → Fetch Full History."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "New Worktree: detached and default folder",
+        "text": "Check out a tag or commit in its own folder without a branch, and choose where new worktrees go; Repository → Worktrees can always show the sidebar section."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Deep Search in tags and uncommitted files",
+        "text": "Text in branches can also search your tags, or the files on disk as they are now, changes and new files included."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Choose which LFS files to download",
+        "text": "When large files weren't downloaded, Show Files on the banner lists them with their size; download only the ones you need."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Bisect only the commits that touch some files",
+        "text": "Start Bisect can limit the search to some files or folders; checking out a branch during a bisect now asks first."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Link an issue by its title",
+        "text": "Link to Another Issue now finds issues by words of their title as you type, not only by number."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Revert several commits at once",
+        "text": "Select commits in the graph and right-click → Revert N Commits: each gets its own revert commit, and one Undo takes them all back."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Create a pull request right after pushing",
+        "text": "After you push a new branch, a bar above the graph offers Create Pull Request in one click; it also offers to unlock LFS files you just pushed."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Shortcuts for Split View and Interactive Rebase",
+        "text": "Ctrl+\\ splits the current repository to the right, Ctrl+Shift+\\ splits it down; Ctrl+Shift+R opens Interactive Rebase for the current branch."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Fetch first when finishing a git-flow branch",
+        "text": "Tick Fetch first in the Finish dialog: develop (and main for a release) are brought up to date with the remote before the merges."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Clone into a tab group",
+        "text": "Clone → Options → Open in group puts the new repository straight into a group, the current tab's group by default."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Group all ungrouped repositories at once",
+        "text": "Right-click the Ungrouped chip → Create Group with All… or Move All to Group to put every repository in no group into a new or existing group."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Message titles on macOS",
+        "text": "Every message now shows its title as a bold first line on macOS, where the title bar of a message stays empty."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Interactive Rebase onto another branch",
+        "text": "Pick a branch, tag or commit in the dialog's Onto field to move your commits on top of it, editing them in the same run."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Run a command in each submodule",
+        "text": "Right-click SUBMODULES or use Repository → Submodules → Run Command in Each Submodule…; nested submodules too, with the output in the window."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Missing Git LFS or gpg",
+        "text": "When git needs a program that isn't installed, the app says which actions it affects and how to install it (with Homebrew on macOS in one click)."
+      },
+      {
+        "kind": "fix",
+        "level": 2,
+        "title": "Git-flow uses the team's develop branch",
+        "text": "Initialising git-flow in a fresh clone now creates develop from the remote's develop (and tracks it), not from main; you can pick another starting branch."
+      },
+      {
+        "kind": "fix",
+        "level": 2,
+        "title": "Git LFS files recognised like Git does",
+        "text": "Files in folders with spaces, and patterns such as folder/*.psd, are now matched exactly as Git matches them, so their badges and LFS actions are right."
+      },
+      {
+        "kind": "fix",
+        "level": 2,
+        "title": "Bisect limited to paths counts the right commits",
+        "text": "The banner's commits and steps left now count only the commits that touch the chosen paths."
+      },
+      {
+        "kind": "fix",
+        "level": 2,
+        "title": "Rebase: a commit that became empty",
+        "text": "The banner now says so and offers Keep Empty Commit or Leave It Out; Continue used to drop the commit without saying."
+      },
+      {
+        "kind": "fix",
+        "level": 2,
+        "title": "Deleting remote branches without Git LFS",
+        "text": "Clean Up Branches and Delete no longer fail when Git LFS left its hooks in a repository but isn't installed."
+      },
+      {
+        "kind": "fix",
+        "level": 2,
+        "title": "Clean Up Branches follows the chosen base",
+        "text": "Picking another branch in Merged into now ticks the branches merged into it; main, dev and other long-lived branches are never ticked."
+      },
+      {
+        "kind": "fix",
+        "level": 2,
+        "title": "CI status updates while the checks run",
+        "text": "The checks of the selected commit or your last push now refresh every 15 seconds while they run, and as soon as you return to the app."
+      },
+      {
+        "kind": "improve",
+        "level": 1,
+        "title": "",
+        "text": "Image diff shows how much an image grew or shrank"
+      },
+      {
+        "kind": "improve",
+        "level": 1,
+        "title": "",
+        "text": "Image diff updates when you save the image again"
+      },
+      {
+        "kind": "improve",
+        "level": 1,
+        "title": "",
+        "text": "Interactive Rebase from the sidebar's current branch"
+      },
+      {
+        "kind": "improve",
+        "level": 1,
+        "title": "",
+        "text": "A failed commit signature opens Commit Signing in one click"
+      },
+      {
+        "kind": "improve",
+        "level": 1,
+        "title": "",
+        "text": "Start a branch from an issue on any base"
+      },
+      {
+        "kind": "improve",
+        "level": 1,
+        "title": "",
+        "text": "Moved files in a stash show where they came from"
+      },
+      {
+        "kind": "improve",
+        "level": 1,
+        "title": "",
+        "text": "Lockable patterns from Track with Git LFS, and a warning before committing files locked by others"
+      },
+      {
+        "kind": "improve",
+        "level": 1,
+        "title": "",
+        "text": "{version} follows custom git-flow release branch names"
+      },
+      {
+        "kind": "improve",
+        "level": 1,
+        "title": "",
+        "text": "Progress bar while signing in to GitHub"
+      },
+      {
+        "kind": "improve",
+        "level": 1,
+        "title": "",
+        "text": "Worktree tabs have their own icon"
+      },
+      {
+        "kind": "improve",
+        "level": 1,
+        "title": "",
+        "text": "Split view focuses the pane a sign-in or conflict prompt is about"
+      },
+      {
+        "kind": "improve",
+        "level": 1,
+        "title": "",
+        "text": "Deep Search remembers its options and opens a result's version in another program"
+      },
+      {
+        "kind": "improve",
+        "level": 1,
+        "title": "",
+        "text": "Image diff opens the staged, ours and theirs versions in another program"
+      },
+      {
+        "kind": "fix",
+        "level": 1,
+        "title": "",
+        "text": "Linux: the window groups under its menu icon on X11"
+      },
+      {
+        "kind": "fix",
+        "level": 1,
+        "title": "",
+        "text": "Linux: saving an account no longer hangs without a keyring"
+      },
+      {
+        "kind": "fix",
+        "level": 1,
+        "title": "",
+        "text": "Normal spacing in the Custom Toolbar Buttons list on Linux"
+      },
+      {
+        "kind": "fix",
+        "level": 1,
+        "title": "",
+        "text": "Deep Search finds text at a tag of a tag"
+      },
+      {
+        "kind": "fix",
+        "level": 1,
+        "title": "",
+        "text": "Deep Search: a working-tree result opens the file at its line"
+      },
+      {
+        "kind": "fix",
+        "level": 1,
+        "title": "",
+        "text": "Cherry-pick Abort restores files with quotes in their name"
+      },
+      {
+        "kind": "fix",
+        "level": 1,
+        "title": "",
+        "text": "Stash diff of a file with brackets in its name"
+      },
+      {
+        "kind": "fix",
+        "level": 1,
+        "title": "",
+        "text": "Worktrees of bare repositories and submodules are recognised"
+      },
+      {
+        "kind": "fix",
+        "level": 1,
+        "title": "",
+        "text": "{version} ignores feature branches named like a version"
+      },
+      {
+        "kind": "fix",
+        "level": 1,
+        "title": "",
+        "text": "End Bisect First goes on with the checkout you asked for"
+      },
+      {
+        "kind": "fix",
+        "level": 1,
+        "title": "",
+        "text": "A sign-in prompt shows its repository even when its tab is hidden"
+      },
+      {
+        "kind": "fix",
+        "level": 1,
+        "title": "",
+        "text": "Fetch Full History keeps the clone as it was when the download fails"
+      },
+      {
+        "kind": "fix",
+        "level": 1,
+        "title": "",
+        "text": "Optimize Repositories no longer shows a stopped file watcher as running"
+      },
+      {
+        "kind": "fix",
+        "level": 1,
+        "title": "",
+        "text": "Opening an older version of a file with brackets in its name no longer opens an empty file"
+      }
+    ],
+    "virustotal": {
+      "windows": "https://www.virustotal.com/gui/file/5c0e07de0901b0b957bea700bf5972fa0decccc7d34cd658617cd81999be5479",
+      "macos": "https://www.virustotal.com/gui/file/de9584f210a68dbb9b0e637466d8300b2fb40f9f292828c372c28334e281dee7",
+      "linux": "https://www.virustotal.com/gui/file/4687e9bd2e59e4c034a9c1a23dd2e1c5d71e335565177544aeda6d3e7d12b9c1",
+      "linux-deb": "https://www.virustotal.com/gui/file/60b6701c0281cb0eb689a4cbec13caa86949c12d4e3f29c2d2f7889beebef46f",
+      "linux-rpm": "https://www.virustotal.com/gui/file/147da2eb7010829f0a2c46ba58c9857b70f7ff6b1c80f552faedcad864499726"
+    },
+    "release_url": "https://github.com/raschild6/rasch-git-page/releases/tag/v1.0.11"
+  },
+  {
     "version": "1.0.10",
     "tag": "v1.0.10",
     "date": "2026-11-26",
