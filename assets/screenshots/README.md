@@ -7,6 +7,7 @@
 | `main-overview.png` | Graph with WIP and stash nodes, branch tree, working changes, terminal | overview |
 | `graph-commit-menu.png` | Right-click on a commit dot: cherry-pick, revert, reset, create branch / tag | 2 |
 | `graph-branch-menu.png` | Right-click on a branch label | 2, 15 |
+| `revert-commits.png` | Three commits selected with Ctrl+click, right-click: *Cherry-pick 3 Commits* and *Revert 3 Commits* | 2 |
 | `commit-search.png` | `Ctrl+F` commit search in the graph | 11 |
 | `deep-search.png` | Edit → Deep Search: a file across the whole history | 25 |
 | `diff-split.png`, `diff-inline.png` | Split and Inline diff of a TypeScript commit | 3 |
@@ -42,17 +43,18 @@
 | `feature-tour-scheduler.png` | Tour step for the scheduler, with the Edit menu shown open | 21, 26 |
 | `feature-tour.png`, `feature-tour-deep-search.png` | First-launch feature tour; a menu step shows the menu open with its entry ringed | 21 |
 | `blame.png`, `file-history.png` | Blame with age bars and the selected commit's details; File History of a file with the diff of one change | 27 |
-| `interactive-rebase.png` | Interactive Rebase: pick, reword, edit, squash and fixup in one plan, combined message, change preview | 30 |
+| `interactive-rebase.png` | Interactive Rebase: pick, reword, edit, squash and fixup in one plan, the *Onto* field with a branch picked, combined message, change preview | 30 |
 | `rebase-edit-stop.png` | Rebase stopped at an *edit* commit: banner with *Amend Commit* / *Continue* / *Abort* | 30 |
 | `submodules.png` | SUBMODULES section and a moved submodule pointer: its new commits, *Stage Pointer* | 31 |
-| `gitflow-start.png`, `gitflow-finish.png` | Git-flow: start a release from develop; the finish plan (merge, tag, back-merge, delete) | 32 |
+| `submodule-foreach.png` | Run Command in Each Submodule: `git log -1 --oneline` and its output per submodule | 31 |
+| `gitflow-start.png`, `gitflow-finish.png` | Git-flow: start a release from develop; the finish plan (merge, tag, back-merge, delete) with the *Fetch first* checkbox | 32 |
 | `pr-list.png` | PULL REQUESTS section: review requested, approved, changes requested, draft | 28 |
 | `pr-create.png` | Create Pull Request: base, title, description, reviewers, labels, commits | 28 |
 | `pr-view.png` | Pull request page: description, comments and reviews, *Check Out* / *Merge* | 28 |
 | `ci-status.png` | Commit details with CI checks (failed, running, passed, *Re-run Failed*) and CI marks on the branches | 33 |
 | `clone-from-account.png` | Clone dialog, account tab: organisation repositories, clone options, *Fork & Clone* | 34 |
 | `issues-tab.png` | Issues tab in the bottom panel and the branch's issue chip in the commit box | 35 |
-| `deep-search-text.png`, `deep-search-history.png` | Deep Search: text in every branch; text in history (any changed line that matches) | 25 |
+| `deep-search-text.png`, `deep-search-history.png` | Deep Search: text in branches with the *Search in* list open (all / local / current branch, tags, working tree); text in history (any changed line that matches) | 25 |
 | `worktrees.png` | WORKTREES section with two tabs of the same repository | 36 |
 | `commit-signing.png`, `commit-verified.png` | Edit → Commit Signing with an SSH key after a successful test; signature line in the commit details | 37 |
 | `image-diff-swipe.png` | Image diff in Swipe mode | 3 |
