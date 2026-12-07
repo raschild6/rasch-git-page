@@ -83,6 +83,8 @@
                   <li><a href="#commit-templates">Commit Templates</a></li>
                   <li><a href="#git-hooks">Git Hooks</a></li>
                   <li><a href="#review-before-commit">Review Before Commit</a></li>
+                  <li><a href="#patches">Patches</a></li>
+                  <li><a href="#ignore-files">Ignore from the Changes List</a></li>
                   <li><a href="#visual-conflict-resolution-auto-stash">Conflict Resolution</a></li>
                   <li><a href="#checkout">Safe Checkout</a></li>
                   <li><a href="#ai-assistant">AI Assistant</a></li>
@@ -92,6 +94,7 @@
                 <button class="fi-group-btn" type="button" aria-expanded="false" aria-controls="fi-branches-safety"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>Branches &amp; Safety Net</span><em>6</em></button>
                 <ul id="fi-branches-safety">
                   <li><a href="#undo-redo">Undo / Redo</a></li>
+                  <li><a href="#reflog">Recover Lost Commits</a></li>
                   <li><a href="#interactive-rebase">Interactive Rebase</a></li>
                   <li><a href="#git-flow">Git-flow, Built In</a></li>
                   <li><a href="#worktrees">Worktrees</a></li>
@@ -127,6 +130,7 @@
                 <ul id="fi-workspace">
                   <li><a href="#built-in-terminal">Built-in Terminal</a></li>
                   <li><a href="#custom-toolbar-buttons">Custom Toolbar Buttons</a></li>
+                  <li><a href="#command-palette">Command Palette</a></li>
                   <li><a href="#custom-themes">Custom Themes</a></li>
                   <li><a href="#interface-scale">Interface Scale</a></li>
                   <li><a href="#open-in-external-programs">External Editors</a></li>
@@ -154,7 +158,7 @@
           <div class="card feature-content" id="feature-content">
             <section class="feature-view" id="overview" aria-labelledby="overview-title">
               <h2 id="overview-title">Everything Rasch-Git does</h2>
-              <p class="intro">47 features in 7 areas. Search or pick one from the index, or start from an area below.</p>
+              <p class="intro">51 features in 7 areas. Search or pick one from the index, or start from an area below.</p>
               <div class="area-grid">
                 <section class="area-card" id="graph-history" aria-labelledby="graph-history-title">
                   <h3 id="graph-history-title">Graph &amp; History</h3>
@@ -164,12 +168,12 @@
                 <section class="area-card" id="changes-commits" aria-labelledby="changes-commits-title">
                   <h3 id="changes-commits-title">Changes &amp; Commits</h3>
                   <p>From the first edit to a clean commit, reviewed line by line.</p>
-                  <ul><li><a href="#smart-diff-views">Smart Diff Views</a></li><li><a href="#hunk-level-staging">Hunk-Level Staging</a></li><li><a href="#commit-templates">Commit Templates</a></li><li><a href="#git-hooks">Git Hooks</a></li><li><a href="#review-before-commit">Review Before Commit</a></li><li><a href="#visual-conflict-resolution-auto-stash">Conflict Resolution</a></li><li><a href="#checkout">Safe Checkout</a></li><li><a href="#ai-assistant">AI Assistant</a></li></ul>
+                  <ul><li><a href="#smart-diff-views">Smart Diff Views</a></li><li><a href="#hunk-level-staging">Hunk-Level Staging</a></li><li><a href="#commit-templates">Commit Templates</a></li><li><a href="#git-hooks">Git Hooks</a></li><li><a href="#review-before-commit">Review Before Commit</a></li><li><a href="#patches">Patches</a></li><li><a href="#ignore-files">Ignore from the Changes List</a></li><li><a href="#visual-conflict-resolution-auto-stash">Conflict Resolution</a></li><li><a href="#checkout">Safe Checkout</a></li><li><a href="#ai-assistant">AI Assistant</a></li></ul>
                 </section>
                 <section class="area-card" id="branches-safety" aria-labelledby="branches-safety-title">
                   <h3 id="branches-safety-title">Branches &amp; Safety Net</h3>
                   <p>Rewrite, ship and clean up branches, with undo behind every step.</p>
-                  <ul><li><a href="#undo-redo">Undo / Redo</a></li><li><a href="#interactive-rebase">Interactive Rebase</a></li><li><a href="#git-flow">Git-flow, Built In</a></li><li><a href="#worktrees">Worktrees</a></li><li><a href="#bulk-branch-repo-management">Bulk Branch &amp; Repo Actions</a></li><li><a href="#clean-up-branches">Clean Up Merged Branches</a></li></ul>
+                  <ul><li><a href="#undo-redo">Undo / Redo</a></li><li><a href="#reflog">Recover Lost Commits</a></li><li><a href="#interactive-rebase">Interactive Rebase</a></li><li><a href="#git-flow">Git-flow, Built In</a></li><li><a href="#worktrees">Worktrees</a></li><li><a href="#bulk-branch-repo-management">Bulk Branch &amp; Repo Actions</a></li><li><a href="#clean-up-branches">Clean Up Merged Branches</a></li></ul>
                 </section>
                 <section class="area-card" id="many-repos" aria-labelledby="many-repos-title">
                   <h3 id="many-repos-title">Many Repositories</h3>
@@ -184,7 +188,7 @@
                 <section class="area-card" id="workspace" aria-labelledby="workspace-title">
                   <h3 id="workspace-title">Your Workspace</h3>
                   <p>Make the window yours: terminal, buttons, themes, editors.</p>
-                  <ul><li><a href="#built-in-terminal">Built-in Terminal</a></li><li><a href="#custom-toolbar-buttons">Custom Toolbar Buttons</a></li><li><a href="#custom-themes">Custom Themes</a></li><li><a href="#interface-scale">Interface Scale</a></li><li><a href="#open-in-external-programs">External Editors</a></li><li><a href="#guided-feature-tour">Guided Feature Tour</a></li></ul>
+                  <ul><li><a href="#built-in-terminal">Built-in Terminal</a></li><li><a href="#custom-toolbar-buttons">Custom Toolbar Buttons</a></li><li><a href="#command-palette">Command Palette</a></li><li><a href="#custom-themes">Custom Themes</a></li><li><a href="#interface-scale">Interface Scale</a></li><li><a href="#open-in-external-programs">External Editors</a></li><li><a href="#guided-feature-tour">Guided Feature Tour</a></li></ul>
                 </section>
                 <section class="area-card" id="speed-trust" aria-labelledby="speed-trust-title">
                   <h3 id="speed-trust-title">Speed &amp; Trust</h3>
@@ -517,7 +521,7 @@
               </nav>
             </article>
             <article class="feature-view feature-page" id="smart-diff-views" data-area="changes-commits" data-keywords="diff compare side by side split inline unified syntax highlighting editor edit file image diff picture png compare images minimap">
-              <p class="feature-crumb"><a href="#changes-commits">Changes &amp; Commits</a><span>1 of 8</span></p>
+              <p class="feature-crumb"><a href="#changes-commits">Changes &amp; Commits</a><span>1 of 10</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M6 9h3M6 13h3M15 9h3M15 13h3"/></svg></span>
                 <div>
@@ -573,7 +577,7 @@
               </nav>
             </article>
             <article class="feature-view feature-page" id="hunk-level-staging" data-area="changes-commits" data-keywords="stage unstage add partial hunk patch git add -p discard revert file index staging area changes select multiple stash file rename move stash staged stash unstaged keep index staged only unstaged only">
-              <p class="feature-crumb"><a href="#changes-commits">Changes &amp; Commits</a><span>2 of 8</span></p>
+              <p class="feature-crumb"><a href="#changes-commits">Changes &amp; Commits</a><span>2 of 10</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h4M9 6v4"/><path d="M13 16h4"/><path d="M7 12h10" opacity=".5"/></svg></span>
                 <div>
@@ -623,7 +627,7 @@
               </nav>
             </article>
             <article class="feature-view feature-page" id="commit-templates" data-area="changes-commits" data-keywords="commit message template title description body version placeholder conventional commits prefix package.json pyproject pom.xml cargo jira ticket branch type feat fix gitmessage commit.template per repository team convention">
-              <p class="feature-crumb"><a href="#changes-commits">Changes &amp; Commits</a><span>3 of 8</span></p>
+              <p class="feature-crumb"><a href="#changes-commits">Changes &amp; Commits</a><span>3 of 10</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h2M13 13h3M8 17h5"/></svg></span>
                 <div>
@@ -678,7 +682,7 @@
               </nav>
             </article>
             <article class="feature-view feature-page" id="git-hooks" data-area="changes-commits" data-keywords="hooks git hooks pre-commit commit-msg pre-push husky lint-staged no-verify skip hooks linter tests hook failed declined">
-              <p class="feature-crumb"><a href="#changes-commits">Changes &amp; Commits</a><span>4 of 8</span></p>
+              <p class="feature-crumb"><a href="#changes-commits">Changes &amp; Commits</a><span>4 of 10</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v9a5 5 0 0 0 10 0V9"/><path d="m14 6 3 3 3-3"/><circle cx="7" cy="3" r="0.5"/></svg></span>
                 <div>
@@ -710,7 +714,7 @@
               </nav>
             </article>
             <article class="feature-view feature-page" id="review-before-commit" data-area="changes-commits" data-keywords="merge cherry-pick no-commit review staged abort merge commit multiple commits pick squash merge no-ff fast-forward merge options merge commit">
-              <p class="feature-crumb"><a href="#changes-commits">Changes &amp; Commits</a><span>5 of 8</span></p>
+              <p class="feature-crumb"><a href="#changes-commits">Changes &amp; Commits</a><span>5 of 10</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
                 <div>
@@ -747,11 +751,83 @@
               </div>
               <nav class="feature-pager" aria-label="Previous and next feature">
                 <a class="prev" href="#git-hooks"><small>&larr; Previous</small><span>Git Hooks</span></a>
+                <a class="next" href="#patches"><small>Next &rarr;</small><span>Patches</span></a>
+              </nav>
+            </article>
+            <article class="feature-view feature-page" id="patches" data-area="changes-commits" data-keywords="patch diff file save export apply import format-patch git apply git am email share send changes .patch .diff copy as patch drop file">
+              <p class="feature-crumb"><a href="#changes-commits">Changes &amp; Commits</a><span>6 of 10</span></p>
+              <div class="feature-detail-head">
+                <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14h6M12 11v6"/></svg></span>
+                <div>
+                  <h2>Patches</h2>
+                  <p class="feature-tagline">Save commits or changes as .patch files, and apply a patch with a preview, as changes or as commits.</p>
+                </div>
+              </div>
+              <div class="feature-cols">
+                <div class="feature-main">
+                  <ul class="feature-glance" aria-label="At a glance"><li>Save commits as .patch files (one per commit in a folder, or one file) or Copy as Patch.</li><li>Right-click files in the changes panel → Save Changes as Patch…</li><li>Apply Patch… previews the files and whether it applies.</li><li>Apply to the working tree, apply and stage, or apply as commits.</li></ul>
+                  <div class="feature-body">
+                <p>Right-click commits in the graph to save them as <strong>.patch</strong> files — one per commit in a folder, or all in one file — or to <strong>Copy as Patch</strong>. Right-click files in the changes panel → <strong>Save Changes as Patch…</strong> to save staged changes, unstaged changes or both, new and binary files included.</p><p><strong>Repository → Apply Patch…</strong>, or dropping a .patch file on the window, opens a preview of the files and whether the patch applies. Choose <strong>Apply to Working Tree</strong>, <strong>Apply and Stage</strong> or <strong>Apply as Commits</strong>, which keeps the original authors and messages.</p><p>A patch is refused up front when local changes are in the way, and applying it can be undone. If a conflict stops the recreation of commits, the conflict editor opens with <strong>Continue</strong>, <strong>Skip</strong> and <strong>Abort</strong>.</p><p>Good to know: merge commits cannot be saved as patches, and <strong>Apply as Commits</strong> needs a patch made from commits and no staged changes.</p>
+              </div>
+                </div>
+                <aside class="feature-aside" aria-label="Patches: where to find it">
+                  <div class="feature-box">
+                    <h3>Where to find it</h3>
+                    <p>Right-click commits in the graph; right-click files in the changes panel → <strong>Save Changes as Patch…</strong>; <strong>Repository → Apply Patch…</strong>; drop a .patch file on the window.</p>
+                  </div>
+                  <div class="feature-box">
+                    <h3>Step by step</h3>
+                    <ol><li>Choose <strong>Repository → Apply Patch…</strong> or drop the file on the window.</li><li>Read the preview: files, and whether it applies.</li><li>Pick <strong>Apply to Working Tree</strong>, <strong>Apply and Stage</strong> or <strong>Apply as Commits</strong>.</li><li>Changed your mind? <strong>Undo</strong>.</li></ol>
+                  </div>
+                  <div class="feature-box feature-why">
+                    <h3>Why it's different</h3>
+                    <ul><li>Patches are usually a terminal job, with cryptic errors.</li><li>Here you see whether a patch applies before it touches anything, can keep authors and messages, and can undo the result.</li></ul>
+                  </div>
+                </aside>
+              </div>
+              <nav class="feature-pager" aria-label="Previous and next feature">
+                <a class="prev" href="#review-before-commit"><small>&larr; Previous</small><span>Review Before Commit</span></a>
+                <a class="next" href="#ignore-files"><small>Next &rarr;</small><span>Ignore from the Changes List</span></a>
+              </nav>
+            </article>
+            <article class="feature-view feature-page" id="ignore-files" data-area="changes-commits" data-keywords="ignore gitignore .gitignore exclude untracked hide pattern info/exclude global ignore stop tracking untrack remove from index extension folder">
+              <p class="feature-crumb"><a href="#changes-commits">Changes &amp; Commits</a><span>7 of 10</span></p>
+              <div class="feature-detail-head">
+                <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.7 9.7 0 0 1 12 6c5 0 8.5 4 9.5 6a14 14 0 0 1-2.4 3.2"/><path d="M6.6 7.6C4.4 9 3 11 2.5 12c1 2 4.5 6 9.5 6a9.6 9.6 0 0 0 4-.9"/></svg></span>
+                <div>
+                  <h2>Ignore from the Changes List</h2>
+                  <p class="feature-tagline">Right-click a file and ignore it: the file, its name, its extension, its folder or your own pattern.</p>
+                </div>
+              </div>
+              <div class="feature-cols">
+                <div class="feature-main">
+                  <ul class="feature-glance" aria-label="At a glance"><li>Right-click files → Ignore: this file, every file with that name, every *.ext file, its folder, or a pattern.</li><li>Write to the repository's .gitignore, this clone only, or your global ignore file.</li><li>A live preview says how many untracked files it hides.</li><li>A tracked file can be untracked too (kept on disk); Undo reverts it.</li></ul>
+                  <div class="feature-body">
+                <p>Right-click files in the changes list → <strong>Ignore</strong> and choose what to ignore: this file, every file with that name, every <strong>*.ext</strong> file, its folder, or a custom pattern. A live preview shows how many untracked files the rule hides.</p><p>Choose where the rule goes: the repository's <strong>.gitignore</strong> (in the root or the nearest folder's), <strong>this clone only</strong> (.git/info/exclude), or your <strong>global ignore file</strong>. Special characters are escaped, and the file's line endings and encoding are kept.</p><p>For a file that is already tracked you can also stop tracking it — it stays on disk — and optionally stage the .gitignore. <strong>Undo</strong> reverts the whole change, and <strong>Edit .gitignore</strong> opens the file in the built-in editor.</p>
+              </div>
+                </div>
+                <aside class="feature-aside" aria-label="Ignore from the Changes List: where to find it">
+                  <div class="feature-box">
+                    <h3>Where to find it</h3>
+                    <p>Right-click one or more files in the changes list → <strong>Ignore</strong>.</p>
+                  </div>
+                  <div class="feature-box">
+                    <h3>Step by step</h3>
+                    <ol><li>Right-click the file → <strong>Ignore</strong>.</li><li>Pick what to ignore and where to write the rule.</li><li>Check the preview of hidden files.</li><li>Confirm; <strong>Undo</strong> if you change your mind.</li></ol>
+                  </div>
+                  <div class="feature-box feature-why">
+                    <h3>Why it's different</h3>
+                    <ul><li>Most Git GUIs append a line to .gitignore and leave you to guess what it hides.</li><li>Here you pick the pattern and the place, see the effect first, and undo it.</li></ul>
+                  </div>
+                </aside>
+              </div>
+              <nav class="feature-pager" aria-label="Previous and next feature">
+                <a class="prev" href="#patches"><small>&larr; Previous</small><span>Patches</span></a>
                 <a class="next" href="#visual-conflict-resolution-auto-stash"><small>Next &rarr;</small><span>Conflict Resolution</span></a>
               </nav>
             </article>
             <article class="feature-view feature-page" id="visual-conflict-resolution-auto-stash" data-area="changes-commits" data-keywords="conflict conflicts merge conflict resolve resolution ours theirs three-way 3-way mergetool diff3 markers">
-              <p class="feature-crumb"><a href="#changes-commits">Changes &amp; Commits</a><span>6 of 8</span></p>
+              <p class="feature-crumb"><a href="#changes-commits">Changes &amp; Commits</a><span>8 of 10</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7c0 5 6 5 6 10"/><path d="M18 7c0 5-6 5-6 10"/></svg></span>
                 <div>
@@ -784,12 +860,12 @@
                 </figure>
               </div>
               <nav class="feature-pager" aria-label="Previous and next feature">
-                <a class="prev" href="#review-before-commit"><small>&larr; Previous</small><span>Review Before Commit</span></a>
+                <a class="prev" href="#ignore-files"><small>&larr; Previous</small><span>Ignore from the Changes List</span></a>
                 <a class="next" href="#checkout"><small>Next &rarr;</small><span>Safe Checkout</span></a>
               </nav>
             </article>
             <article class="feature-view feature-page" id="checkout" data-area="changes-commits" data-keywords="checkout switch branch local changes uncommitted stash auto-stash lose work safe pull fast-forward behind remote ask existing branch already exists create branch name move branch">
-              <p class="feature-crumb"><a href="#changes-commits">Changes &amp; Commits</a><span>7 of 8</span></p>
+              <p class="feature-crumb"><a href="#changes-commits">Changes &amp; Commits</a><span>9 of 10</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="M9.5 9v6M9.5 12.5c0-2 5-1.5 5-4.5"/><circle cx="14.5" cy="8" r=".6"/></svg></span>
                 <div>
@@ -822,7 +898,7 @@
               </nav>
             </article>
             <article class="feature-view feature-page" id="ai-assistant" data-area="changes-commits" data-keywords="ai artificial intelligence assistant llm system prompt custom prompt instructions chatgpt gpt openai claude anthropic gemini google ollama local model api key no api key claude code codex cli subscription plan claude pro max chatgpt plus installed commit message generate write review code review explain commit explain diff blame why summary branch summary pull request description pr release notes changelog conflict merge conflict suggest resolve smart search natural language question ask history when was added usage cost tokens budget privacy agent agent session coding agent autonomous worktree auto test autotest tests usage limits plan limits rate limit 5-hour weekly">
-              <p class="feature-crumb"><a href="#changes-commits">Changes &amp; Commits</a><span>8 of 8</span></p>
+              <p class="feature-crumb"><a href="#changes-commits">Changes &amp; Commits</a><span>10 of 10</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 20 11-11"/><path d="m13 7 4 4"/><path d="M17 3v3M15.5 4.5h3M20 9v2M19 10h2M8 3v2M7 4h2"/></svg></span>
                 <div>
@@ -898,7 +974,7 @@
               </nav>
             </article>
             <article class="feature-view feature-page" id="undo-redo" data-area="branches-safety" data-keywords="undo redo revert mistake oops recover restore lost changes ctrl+z history safety reflog reset keep keep changes">
-              <p class="feature-crumb"><a href="#branches-safety">Branches &amp; Safety Net</a><span>1 of 6</span></p>
+              <p class="feature-crumb"><a href="#branches-safety">Branches &amp; Safety Net</a><span>1 of 7</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>
                 <div>
@@ -933,11 +1009,47 @@
               </div>
               <nav class="feature-pager" aria-label="Previous and next feature">
                 <a class="prev" href="#ai-assistant"><small>&larr; Previous</small><span>AI Assistant</span></a>
+                <a class="next" href="#reflog"><small>Next &rarr;</small><span>Recover Lost Commits</span></a>
+              </nav>
+            </article>
+            <article class="feature-view feature-page" id="reflog" data-area="branches-safety" data-keywords="reflog lost commit recover restore deleted branch reset hard undo orphan dangling rescue find missing amend rebase history">
+              <p class="feature-crumb"><a href="#branches-safety">Branches &amp; Safety Net</a><span>2 of 7</span></p>
+              <div class="feature-detail-head">
+                <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg></span>
+                <div>
+                  <h2>Recover Lost Commits</h2>
+                  <p class="feature-tagline">Every place HEAD has been, with the commits nothing points to any more marked Lost, one click from a branch again.</p>
+                </div>
+              </div>
+              <div class="feature-cols">
+                <div class="feature-main">
+                  <ul class="feature-glance" aria-label="At a glance"><li>Repository → Reflog… lists everywhere HEAD, or a branch you pick, has been, newest first.</li><li>Commits no branch, tag or remote branch reaches any more are marked Lost.</li><li>Create a branch at a lost commit, check it out, or reset the current branch to it.</li><li>Loads 500 entries at a time, read in the background.</li></ul>
+                  <div class="feature-body">
+                <p><strong>Repository → Reflog…</strong> shows every move of <strong>HEAD</strong> — or of a branch you pick — newest first, with when it happened: commits, checkouts, resets, rebases, merges and pulls.</p><p>After a hard reset, a deleted branch, an amend or a rebase, some commits are no longer reachable from any branch, tag or remote branch. Those are marked <strong>Lost</strong>, and the <strong>Only lost commits</strong> filter shows just them.</p><p>Select an entry to <strong>Show Commit</strong>, <strong>Create Branch Here…</strong> to keep it, check it out, or <strong>Reset</strong> the current branch to it. A reset can be undone, and a <strong>Hard</strong> reset asks first.</p><p>The list loads 500 entries at a time (<strong>Load More</strong> for older ones) and is read in the background, so the window never waits.</p>
+              </div>
+                </div>
+                <aside class="feature-aside" aria-label="Recover Lost Commits: where to find it">
+                  <div class="feature-box">
+                    <h3>Where to find it</h3>
+                    <p><strong>Repository → Reflog…</strong></p>
+                  </div>
+                  <div class="feature-box">
+                    <h3>Step by step</h3>
+                    <ol><li>Open <strong>Repository → Reflog…</strong> (pick a branch, or leave HEAD).</li><li>Tick <strong>Only lost commits</strong> to see what nothing reaches.</li><li>Select the commit you want back.</li><li>Click <strong>Create Branch Here…</strong> to keep it.</li></ol>
+                  </div>
+                  <div class="feature-box feature-why">
+                    <h3>Why it's different</h3>
+                    <ul><li>Most Git GUIs leave the reflog to the terminal.</li><li>Here a lost commit is one click from a branch again, with undo.</li></ul>
+                  </div>
+                </aside>
+              </div>
+              <nav class="feature-pager" aria-label="Previous and next feature">
+                <a class="prev" href="#undo-redo"><small>&larr; Previous</small><span>Undo / Redo</span></a>
                 <a class="next" href="#interactive-rebase"><small>Next &rarr;</small><span>Interactive Rebase</span></a>
               </nav>
             </article>
             <article class="feature-view feature-page" id="interactive-rebase" data-area="branches-safety" data-keywords="rebase -i ctrl+shift+r shortcut squash fixup reword reorder drop edit history rewrite clean up commits autosquash amend onto move commits another branch transplant empty commit keep empty">
-              <p class="feature-crumb"><a href="#branches-safety">Branches &amp; Safety Net</a><span>2 of 6</span></p>
+              <p class="feature-crumb"><a href="#branches-safety">Branches &amp; Safety Net</a><span>3 of 7</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="6" cy="19" r="2"/><path d="M11 5h9M11 12h9M11 19h9"/><path d="m17 9 3 3-3 3"/></svg></span>
                 <div>
@@ -978,12 +1090,12 @@
                 </figure>
               </div>
               <nav class="feature-pager" aria-label="Previous and next feature">
-                <a class="prev" href="#undo-redo"><small>&larr; Previous</small><span>Undo / Redo</span></a>
+                <a class="prev" href="#reflog"><small>&larr; Previous</small><span>Recover Lost Commits</span></a>
                 <a class="next" href="#git-flow"><small>Next &rarr;</small><span>Git-flow, Built In</span></a>
               </nav>
             </article>
             <article class="feature-view feature-page" id="git-flow" data-area="branches-safety" data-keywords="gitflow git flow feature release hotfix bugfix support develop branching model workflow version bump tag finish toolbar button">
-              <p class="feature-crumb"><a href="#branches-safety">Branches &amp; Safety Net</a><span>3 of 6</span></p>
+              <p class="feature-crumb"><a href="#branches-safety">Branches &amp; Safety Net</a><span>4 of 7</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="12" r="2"/><path d="M5 7v10"/><path d="M7 5h4a6 6 0 0 1 6 6"/><path d="M7 19h4a6 6 0 0 0 6-6"/></svg></span>
                 <div>
@@ -1029,7 +1141,7 @@
               </nav>
             </article>
             <article class="feature-view feature-page" id="worktrees" data-area="branches-safety" data-keywords="worktree git worktree second folder parallel branches without stash review pull request hotfix detached tag old version build default folder">
-              <p class="feature-crumb"><a href="#branches-safety">Branches &amp; Safety Net</a><span>4 of 6</span></p>
+              <p class="feature-crumb"><a href="#branches-safety">Branches &amp; Safety Net</a><span>5 of 7</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7a2 2 0 0 1 2-2h3l2 2h4a2 2 0 0 1 2 2v1"/><path d="M2 7v9a2 2 0 0 0 2 2h4"/><rect x="11" y="11" width="11" height="9" rx="2"/><path d="M14.5 15.5h4M16.5 13.5v4"/></svg></span>
                 <div>
@@ -1071,7 +1183,7 @@
               </nav>
             </article>
             <article class="feature-view feature-page" id="bulk-branch-repo-management" data-area="branches-safety" data-keywords="bulk batch many multiple branches repositories cleanup delete old branches prune mass all repos at once multi-select select several sidebar ctrl shift click tags force delete unmerged background read-only status bar progress non-blocking keep working cancel submodules update all repositories">
-              <p class="feature-crumb"><a href="#branches-safety">Branches &amp; Safety Net</a><span>5 of 6</span></p>
+              <p class="feature-crumb"><a href="#branches-safety">Branches &amp; Safety Net</a><span>6 of 7</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10"/><path d="M18 10c0 4-6 3-10.6 7.3"/><path d="m14 17 2 2 4-4"/></svg></span>
                 <div>
@@ -1121,7 +1233,7 @@
               </nav>
             </article>
             <article class="feature-view feature-page" id="clean-up-branches" data-area="branches-safety" data-keywords="clean up cleanup prune delete merged branches stale old branches gone remote deleted squash merged rebase merged pull request merged housekeeping tidy">
-              <p class="feature-crumb"><a href="#branches-safety">Branches &amp; Safety Net</a><span>6 of 6</span></p>
+              <p class="feature-crumb"><a href="#branches-safety">Branches &amp; Safety Net</a><span>7 of 7</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="m10 11 1.5 1.5L14 10"/></svg></span>
                 <div>
@@ -1750,7 +1862,7 @@
               </nav>
             </article>
             <article class="feature-view feature-page" id="built-in-terminal" data-area="workspace" data-keywords="terminal console shell command line cli bash zsh cmd powershell">
-              <p class="feature-crumb"><a href="#workspace">Your Workspace</a><span>1 of 6</span></p>
+              <p class="feature-crumb"><a href="#workspace">Your Workspace</a><span>1 of 7</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M13 15h4"/></svg></span>
                 <div>
@@ -1788,7 +1900,7 @@
               </nav>
             </article>
             <article class="feature-view feature-page" id="custom-toolbar-buttons" data-area="workspace" data-keywords="toolbar buttons custom actions shortcuts macros scripts shell command open in vs code editor placeholders">
-              <p class="feature-crumb"><a href="#workspace">Your Workspace</a><span>2 of 6</span></p>
+              <p class="feature-crumb"><a href="#workspace">Your Workspace</a><span>2 of 7</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="7" rx="2"/><path d="M7 8.5h.01M11 8.5h.01M15 8.5h.01"/><path d="M12 15v6M9 18h6"/></svg></span>
                 <div>
@@ -1824,11 +1936,47 @@
               </div>
               <nav class="feature-pager" aria-label="Previous and next feature">
                 <a class="prev" href="#built-in-terminal"><small>&larr; Previous</small><span>Built-in Terminal</span></a>
+                <a class="next" href="#command-palette"><small>Next &rarr;</small><span>Command Palette</span></a>
+              </nav>
+            </article>
+            <article class="feature-view feature-page" id="command-palette" data-area="workspace" data-keywords="command palette ctrl+shift+p cmd+shift+p search commands quick open find action menu keyboard switch branch go to repository launcher">
+              <p class="feature-crumb"><a href="#workspace">Your Workspace</a><span>3 of 7</span></p>
+              <div class="feature-detail-head">
+                <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 10 3 2-3 2"/><path d="M13 15h4"/></svg></span>
+                <div>
+                  <h2>Command Palette</h2>
+                  <p class="feature-tagline">Every menu and toolbar command in one list: type a few letters, press Enter.</p>
+                </div>
+              </div>
+              <div class="feature-cols">
+                <div class="feature-main">
+                  <ul class="feature-glance" aria-label="At a glance"><li>Ctrl+Shift+P (Cmd+Shift+P on Mac) lists every menu and toolbar command with its menu path and shortcut.</li><li>Also Switch to Branch (keeps uncommitted changes) and Go to Repository.</li><li>Any word order and initials work: "plf" finds Pull LFS Files.</li><li>Recently used first; commands that can't run now are left out.</li></ul>
+                  <div class="feature-body">
+                <p><strong>Ctrl+Shift+P</strong> (<strong>Cmd+Shift+P</strong> on macOS) or <strong>View → Command Palette…</strong> lists every menu and toolbar command in one place, each with its menu path and shortcut. It also includes <strong>Switch to Branch</strong>, which keeps your uncommitted changes, and <strong>Go to Repository</strong>.</p><p>Typing is forgiving: words in any order, or initials — <em>plf</em> finds <strong>Pull LFS Files</strong>. Recently used commands come first, and commands that cannot run right now are left out.</p><p>Menus that change with the repository, such as <strong>Git-flow</strong> and <strong>Git LFS</strong>, are included too.</p>
+              </div>
+                </div>
+                <aside class="feature-aside" aria-label="Command Palette: where to find it">
+                  <div class="feature-box">
+                    <h3>Where to find it</h3>
+                    <p><strong>Ctrl+Shift+P</strong> (<strong>Cmd+Shift+P</strong> on macOS); <strong>View → Command Palette…</strong>.</p>
+                  </div>
+                  <div class="feature-box">
+                    <h3>Step by step</h3>
+                    <ol><li>Press <strong>Ctrl+Shift+P</strong>.</li><li>Type a few words or initials.</li><li>Press <strong>Enter</strong> to run the command.</li></ol>
+                  </div>
+                  <div class="feature-box feature-why">
+                    <h3>Why it's different</h3>
+                    <ul><li>Most Git GUIs make you hunt through menus or remember every shortcut.</li><li>Here one list holds every command, adapts to the repository, and remembers what you use.</li></ul>
+                  </div>
+                </aside>
+              </div>
+              <nav class="feature-pager" aria-label="Previous and next feature">
+                <a class="prev" href="#custom-toolbar-buttons"><small>&larr; Previous</small><span>Custom Toolbar Buttons</span></a>
                 <a class="next" href="#custom-themes"><small>Next &rarr;</small><span>Custom Themes</span></a>
               </nav>
             </article>
             <article class="feature-view feature-page" id="custom-themes" data-area="workspace" data-keywords="theme themes dark mode light mode colors colours appearance custom skin">
-              <p class="feature-crumb"><a href="#workspace">Your Workspace</a><span>3 of 6</span></p>
+              <p class="feature-crumb"><a href="#workspace">Your Workspace</a><span>4 of 7</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></span>
                 <div>
@@ -1861,12 +2009,12 @@
                 </figure>
               </div>
               <nav class="feature-pager" aria-label="Previous and next feature">
-                <a class="prev" href="#custom-toolbar-buttons"><small>&larr; Previous</small><span>Custom Toolbar Buttons</span></a>
+                <a class="prev" href="#command-palette"><small>&larr; Previous</small><span>Command Palette</span></a>
                 <a class="next" href="#interface-scale"><small>Next &rarr;</small><span>Interface Scale</span></a>
               </nav>
             </article>
             <article class="feature-view feature-page" id="interface-scale" data-area="workspace" data-keywords="zoom scale size bigger smaller font size dpi hidpi accessibility ui scale">
-              <p class="feature-crumb"><a href="#workspace">Your Workspace</a><span>4 of 6</span></p>
+              <p class="feature-crumb"><a href="#workspace">Your Workspace</a><span>5 of 7</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 22h8M12 18v4"/><path d="M7 11h4M9 9v4"/><path d="M14 11h3"/></svg></span>
                 <div>
@@ -1899,7 +2047,7 @@
               </nav>
             </article>
             <article class="feature-view feature-page" id="open-in-external-programs" data-area="workspace" data-keywords="external editor open with program excel photoshop vs code binary pdf office default application read-only copy working copy real file show in explorer reveal in finder open containing folder file manager locate">
-              <p class="feature-crumb"><a href="#workspace">Your Workspace</a><span>5 of 6</span></p>
+              <p class="feature-crumb"><a href="#workspace">Your Workspace</a><span>6 of 7</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></span>
                 <div>
@@ -1943,7 +2091,7 @@
               </nav>
             </article>
             <article class="feature-view feature-page" id="guided-feature-tour" data-area="workspace" data-keywords="tour onboarding help tutorial walkthrough what's new whats new release notes introduction">
-              <p class="feature-crumb"><a href="#workspace">Your Workspace</a><span>6 of 6</span></p>
+              <p class="feature-crumb"><a href="#workspace">Your Workspace</a><span>7 of 7</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
                 <div>
@@ -2298,6 +2446,7 @@
               <tbody>
               <tr><th scope="row"><span class="kbd">Ctrl+O</span></th><td>Open a repository</td></tr>
               <tr><th scope="row"><span class="kbd">Ctrl+P</span></th><td>Go to Repository: every open repository by group, type to find one</td></tr>
+              <tr><th scope="row"><span class="kbd">Ctrl+Shift+P</span></th><td>Command Palette: every menu and toolbar command, type to find one</td></tr>
               <tr><th scope="row"><span class="kbd">Ctrl+Shift+T</span></th><td>Reopen the last closed tab</td></tr>
               <tr><th scope="row"><span class="kbd">Ctrl+Z</span> / <span class="kbd">Ctrl+Shift+Z</span> (<span class="kbd">Ctrl+Y</span>)</th><td>Undo / redo the last operation</td></tr>
               <tr><th scope="row"><span class="kbd">Ctrl+F</span></th><td>Search commits (graph) or the diff (diff viewer)</td></tr>
