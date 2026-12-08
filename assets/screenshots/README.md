@@ -72,13 +72,13 @@
 | `ai-smart-search.png` | `Ctrl+F` → wand: "when was the retry limit added?", the answer and the matching commits highlighted | 41 |
 | `ai-conflict.png` | Conflict editor with the *AI Suggest* strip showing a suggestion | 41 |
 | `ai-usage.png` | AI → AI Usage… with the calls of the session | 41 |
-| `command-palette.png` | Ctrl+Shift+P with "repo" typed: matching commands with their menu paths and shortcuts | 42 |
-| `author-card.png` | The author card after resting on the author in the commit details: initials, name, e-mail, GitHub login, commits in the repository, actions (demo profile) | 42 |
-| `graph-filters.png` | Graph filtered with Solo on two branches: the filter bar with a chip each and *Show All* | 42 |
-| `reflog.png` | Repository → Reflog…: HEAD moves, two commits marked *Lost*, one selected | 42 |
-| `apply-patch.png` | Apply Patch preview: the two commits and four files of a `.patch`, three ways to apply | 42 |
-| `ignore-dialog.png` | Ignore from the changes panel: pattern (folder), target `.gitignore`, how many untracked files it hides | 42 |
-| `export-archive.png` | Export Archive of a tag: format, destination, folder name inside the archive | 42 |
+| `command-palette.png` | Ctrl+Shift+P with "repo" typed: matching commands with their menu paths and shortcuts | 55 |
+| `author-card.png` | The author card after resting on the author in the commit details: initials, name, e-mail, GitHub login, commits in the repository, actions (demo profile) | 59 |
+| `graph-filters.png` | Graph filtered with Solo on two branches: the filter bar with a chip each and *Show All* | 56 |
+| `reflog.png` | Repository → Reflog…: HEAD moves, two commits marked *Lost*, one selected | 52 |
+| `apply-patch.png` | Apply Patch preview: the two commits and four files of a `.patch`, three ways to apply | 53 |
+| `ignore-dialog.png` | Ignore from the changes panel: pattern (folder), target `.gitignore`, how many untracked files it hides | 54 |
+| `export-archive.png` | Export Archive of a tag: format, destination, folder name inside the archive | 57 |
 | `about-license.png` | Help → About with the license notice | — |
 
 Dialogs are shown over the dimmed app with a drop shadow, as the operating system presents them; the capture ran without a window manager, so window title bars aren't drawn. The AI shots show answers written for the demo (based on real model answers of an earlier capture), since no model runs during the capture. Names, e-mail addresses, the sign-in code, the release in the update dialog and the pull requests, CI checks, issues and account repositories are demo data.
