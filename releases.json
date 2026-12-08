@@ -1,5 +1,245 @@
 [
   {
+    "version": "1.0.12",
+    "tag": "v1.0.12",
+    "date": "2026-12-08",
+    "downloads": {
+      "windows": "https://github.com/raschild6/rasch-git-page/releases/download/v1.0.12/RaschildGitManager-1.0.12-windows-x64-setup.exe",
+      "macos": "https://github.com/raschild6/rasch-git-page/releases/download/v1.0.12/RaschildGitManager-1.0.12-macos-arm64.dmg",
+      "linux": "https://github.com/raschild6/rasch-git-page/releases/download/v1.0.12/RaschildGitManager-1.0.12-linux-x86_64.AppImage",
+      "linux-deb": "https://github.com/raschild6/rasch-git-page/releases/download/v1.0.12/raschild-git-manager_1.0.12-1_amd64.deb",
+      "linux-rpm": "https://github.com/raschild6/rasch-git-page/releases/download/v1.0.12/raschild-git-manager-1.0.12-1.x86_64.rpm"
+    },
+    "changelog": {
+      "New Features": [
+        "Command Palette: Press Ctrl+Shift+P (Cmd+Shift+P on Mac) and type to run any menu or toolbar command, switch branch or jump to an open repository; recently used commands come first.",
+        "Recover lost commits: Repository → Reflog… lists where HEAD and your branches have been; commits lost by a reset, a deleted branch or an amend are marked Lost, and Create Branch Here brings them back.",
+        "Graph filters: Right-click a branch and choose Solo or Hide in Graph, or right-click a commit for Only Commits by its author; the bar above the graph lists the filter and Show All clears it.",
+        "Author photos and card: Authors show their photo from the repository's GitHub or GitLab (with your connected account); rest on a name for their profile, commit count and Only Commits by This Author.",
+        "Git-flow toolbar button: In repositories that use git-flow, a Git-flow button next to Pop starts a feature, bugfix, release or hotfix and finishes the current one; Edit → Custom Toolbar Buttons shows it always or never.",
+        "SSH key per submodule: Right-click a submodule → SSH Key… to choose the key used to fetch it; without one, it uses the key of a remote on the same host.",
+        "Open Folder from the tab menu: Right-click a repository tab → Open Folder to show its folder in Finder, Explorer or your file manager.",
+        "Update submodules in many repositories: Edit → Manage Repos → Update Submodules initialises and updates every submodule in the ticked repositories; repositories without submodules are skipped.",
+        "Patches: Right-click commits → Save as Patch… or Copy as Patch, or files → Save Changes as Patch…; Repository → Apply Patch… (or drop a .patch file) applies one to the files, staged, or as commits.",
+        "Ignore from the changes list: Right-click files → Ignore to add the file, its name, its extension or its folder to .gitignore, this clone's exclude file or your global ignore file; Undo reverts it.",
+        "Export Archive: Right-click a commit, branch or tag and choose Export Archive… to save its files as a .zip or .tar.gz, optionally one folder only.",
+        "System notifications: When you're in another app, the system tells you when a long push, pull, fetch, clone or merge finishes or fails, a CI result arrives, or a background run ends; choose which in Edit → Notifications.",
+        "Fetch some LFS paths: Repository → Git LFS → Fetch Some Paths… downloads only the LFS files matching a pattern such as assets/**."
+      ],
+      "Bug Fixes": [
+        "LFS badges for subfolder patterns: Files tracked by a .gitattributes in a subfolder now show the LFS badge, and Stop Tracking with Git LFS removes the pattern from that file.",
+        "Git in other languages: With git set to another language (for example Italian), reverting an already reverted commit and Run in Each Submodule now work as in English.",
+        "Repository menu submenus: The Repository menu no longer keeps old copies of its submenus each time it opens.",
+        "Unreadable .gitmodules in Manage Repos: Update Submodules reports a .gitmodules file git can't read as a failure instead of \"no submodules\"."
+      ],
+      "Improvements": [
+        "Commit email checked on GitHub: Edit → Commit Signing now says whether your commit email is a verified email of your GitHub account, so signed commits don't show as Unverified.",
+        "Checks on pull requests: The pull request page has a Checks tab listing each CI check with its state and duration; after a push, the CI result links to every check.",
+        "Fork & Clone into an organisation: In File → Clone, Fork & Clone can fork into your account or one of your organisations or groups; the last choice is remembered.",
+        "Search chosen branches: Deep Search → Text in branches → Search in → Choose branches and tags… searches only the branches and tags you tick, kept per repository.",
+        "Sign in again for signing keys: When GitHub refuses Add to GitHub as Signing Key because your sign-in lacks the permission, click Sign In Again… and the key is added right after.",
+        "LFS sizes in commit details: The changed files of a commit or stash now show the real size of each Git LFS file.",
+        "Image alignment: When the two versions of an image differ in size, choose Top left or Centre in Swipe, Onion skin and Difference; Difference now works for different sizes too.",
+        "Faster refresh and checkout: Fewer background git commands after a refresh, a checkout, or a commit made outside the app — most noticeable on Windows.",
+        "Real author identity: Commit details show the author's email, who committed it when that's someone else, and co-authors; .mailmap names are used in the graph, blame and File History.",
+        "Idle split panes rest: A split pane you haven't used for 10 minutes stops checking for changes until you come back to it.",
+        "Rebase signing note: Interactive Rebase says the rewritten commits are signed again when commit signing is on.",
+        "Hotfix version source: {version} on a git-flow hotfix branch now says it comes from the hotfix branch.",
+        "Opening a repository no longer pauses the window: The folder is recognised without running git while the window waits."
+      ]
+    },
+    "notes": [
+      {
+        "kind": "new",
+        "level": 3,
+        "title": "Command Palette",
+        "text": "Press Ctrl+Shift+P (Cmd+Shift+P on Mac) and type to run any menu or toolbar command, switch branch or jump to an open repository; recently used commands come first."
+      },
+      {
+        "kind": "new",
+        "level": 3,
+        "title": "Recover lost commits",
+        "text": "Repository → Reflog… lists where HEAD and your branches have been; commits lost by a reset, a deleted branch or an amend are marked Lost, and Create Branch Here brings them back."
+      },
+      {
+        "kind": "new",
+        "level": 3,
+        "title": "Graph filters",
+        "text": "Right-click a branch and choose Solo or Hide in Graph, or right-click a commit for Only Commits by its author; the bar above the graph lists the filter and Show All clears it."
+      },
+      {
+        "kind": "new",
+        "level": 3,
+        "title": "Author photos and card",
+        "text": "Authors show their photo from the repository's GitHub or GitLab (with your connected account); rest on a name for their profile, commit count and Only Commits by This Author."
+      },
+      {
+        "kind": "new",
+        "level": 2,
+        "title": "Git-flow toolbar button",
+        "text": "In repositories that use git-flow, a Git-flow button next to Pop starts a feature, bugfix, release or hotfix and finishes the current one; Edit → Custom Toolbar Buttons shows it always or never."
+      },
+      {
+        "kind": "new",
+        "level": 2,
+        "title": "SSH key per submodule",
+        "text": "Right-click a submodule → SSH Key… to choose the key used to fetch it; without one, it uses the key of a remote on the same host."
+      },
+      {
+        "kind": "new",
+        "level": 2,
+        "title": "Open Folder from the tab menu",
+        "text": "Right-click a repository tab → Open Folder to show its folder in Finder, Explorer or your file manager."
+      },
+      {
+        "kind": "new",
+        "level": 2,
+        "title": "Update submodules in many repositories",
+        "text": "Edit → Manage Repos → Update Submodules initialises and updates every submodule in the ticked repositories; repositories without submodules are skipped."
+      },
+      {
+        "kind": "new",
+        "level": 2,
+        "title": "Patches",
+        "text": "Right-click commits → Save as Patch… or Copy as Patch, or files → Save Changes as Patch…; Repository → Apply Patch… (or drop a .patch file) applies one to the files, staged, or as commits."
+      },
+      {
+        "kind": "new",
+        "level": 2,
+        "title": "Ignore from the changes list",
+        "text": "Right-click files → Ignore to add the file, its name, its extension or its folder to .gitignore, this clone's exclude file or your global ignore file; Undo reverts it."
+      },
+      {
+        "kind": "new",
+        "level": 2,
+        "title": "Export Archive",
+        "text": "Right-click a commit, branch or tag and choose Export Archive… to save its files as a .zip or .tar.gz, optionally one folder only."
+      },
+      {
+        "kind": "new",
+        "level": 2,
+        "title": "System notifications",
+        "text": "When you're in another app, the system tells you when a long push, pull, fetch, clone or merge finishes or fails, a CI result arrives, or a background run ends; choose which in Edit → Notifications."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Commit email checked on GitHub",
+        "text": "Edit → Commit Signing now says whether your commit email is a verified email of your GitHub account, so signed commits don't show as Unverified."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Checks on pull requests",
+        "text": "The pull request page has a Checks tab listing each CI check with its state and duration; after a push, the CI result links to every check."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Fork & Clone into an organisation",
+        "text": "In File → Clone, Fork & Clone can fork into your account or one of your organisations or groups; the last choice is remembered."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Search chosen branches",
+        "text": "Deep Search → Text in branches → Search in → Choose branches and tags… searches only the branches and tags you tick, kept per repository."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Sign in again for signing keys",
+        "text": "When GitHub refuses Add to GitHub as Signing Key because your sign-in lacks the permission, click Sign In Again… and the key is added right after."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "LFS sizes in commit details",
+        "text": "The changed files of a commit or stash now show the real size of each Git LFS file."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Image alignment",
+        "text": "When the two versions of an image differ in size, choose Top left or Centre in Swipe, Onion skin and Difference; Difference now works for different sizes too."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Faster refresh and checkout",
+        "text": "Fewer background git commands after a refresh, a checkout, or a commit made outside the app — most noticeable on Windows."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Real author identity",
+        "text": "Commit details show the author's email, who committed it when that's someone else, and co-authors; .mailmap names are used in the graph, blame and File History."
+      },
+      {
+        "kind": "fix",
+        "level": 2,
+        "title": "LFS badges for subfolder patterns",
+        "text": "Files tracked by a .gitattributes in a subfolder now show the LFS badge, and Stop Tracking with Git LFS removes the pattern from that file."
+      },
+      {
+        "kind": "fix",
+        "level": 2,
+        "title": "Git in other languages",
+        "text": "With git set to another language (for example Italian), reverting an already reverted commit and Run in Each Submodule now work as in English."
+      },
+      {
+        "kind": "new",
+        "level": 1,
+        "title": "Fetch some LFS paths",
+        "text": "Repository → Git LFS → Fetch Some Paths… downloads only the LFS files matching a pattern such as assets/**."
+      },
+      {
+        "kind": "improve",
+        "level": 1,
+        "title": "Idle split panes rest",
+        "text": "A split pane you haven't used for 10 minutes stops checking for changes until you come back to it."
+      },
+      {
+        "kind": "improve",
+        "level": 1,
+        "title": "Rebase signing note",
+        "text": "Interactive Rebase says the rewritten commits are signed again when commit signing is on."
+      },
+      {
+        "kind": "improve",
+        "level": 1,
+        "title": "Hotfix version source",
+        "text": "{version} on a git-flow hotfix branch now says it comes from the hotfix branch."
+      },
+      {
+        "kind": "improve",
+        "level": 1,
+        "title": "Opening a repository no longer pauses the window",
+        "text": "The folder is recognised without running git while the window waits."
+      },
+      {
+        "kind": "fix",
+        "level": 1,
+        "title": "Repository menu submenus",
+        "text": "The Repository menu no longer keeps old copies of its submenus each time it opens."
+      },
+      {
+        "kind": "fix",
+        "level": 1,
+        "title": "Unreadable .gitmodules in Manage Repos",
+        "text": "Update Submodules reports a .gitmodules file git can't read as a failure instead of \"no submodules\"."
+      }
+    ],
+    "virustotal": {
+      "windows": "https://www.virustotal.com/gui/file/d3efe1fa0bc0d4f19b6a26fa62c4a999147458cf7a1054424ddf18fef8bfb0bb",
+      "macos": "https://www.virustotal.com/gui/file/db87ebacf1b2f7eda71c191195721383ea2d94e1074261d5305c66a64de7de40",
+      "linux": "https://www.virustotal.com/gui/file/7d4e00fc5ce861f2e30b6e3151b8b84a4d6904862662e81c6db2ddc121257b37",
+      "linux-deb": "https://www.virustotal.com/gui/file/3ec85735cc30a26a36933f45741ac98651de6456dc308510c1fa0e05df2c6679",
+      "linux-rpm": "https://www.virustotal.com/gui/file/41701753f6f01d56af227261913e0a4c41110a7cdc8d19278fcb146d2492e51e"
+    },
+    "release_url": "https://github.com/raschild6/rasch-git-page/releases/tag/v1.0.12"
+  },
+  {
     "version": "1.0.11",
     "tag": "v1.0.11",
     "date": "2026-12-04",
