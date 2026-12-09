@@ -1094,6 +1094,9 @@ code {
 }
 .feature-box p { margin: 0; }
 .feature-box ul { margin: 0; padding-left: 16px; }
+.feature-box ol { margin: 0; padding-left: 18px; }
+.feature-box ol li::marker { color: var(--text-dim); font-weight: 600; }
+.feature-guide ol + p { margin-top: 8px; }
 .feature-box li { margin: 4px 0; }
 .feature-box strong { color: var(--text); font-weight: 600; }
 .feature-guide a { font-weight: 600; }
