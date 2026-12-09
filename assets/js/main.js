@@ -7,6 +7,27 @@
   var API_URL = "https://api.github.com/repos/" + REPO + "/releases";
   var RELEASES_JSON_URL = "releases.json";
 
+  // Links taken from releases.json or the API are used only when they point
+  // where they should: downloads at this repository's GitHub releases, scan
+  // reports at VirusTotal. Anything else falls back to the releases page.
+  var DOWNLOAD_PREFIX = "https://github.com/" + REPO + "/releases/download/";
+  var RELEASE_PAGE_PREFIX = RELEASES_URL + "/";
+  var VIRUSTOTAL_PREFIX = "https://www.virustotal.com/";
+
+  function allowedUrl(url, prefix) {
+    url = String(url || "").trim();
+    if (url.indexOf(prefix) !== 0) return "";
+    try {
+      var u = new URL(url);
+      if (u.protocol !== "https:" || u.username || u.password) return "";
+      return u.href.indexOf(prefix) === 0 ? u.href : "";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function downloadUrl(url) { return allowedUrl(url, DOWNLOAD_PREFIX); }
+
   // Asset matchers, most specific first.
   var PLATFORM_MATCHERS = {
     windows: [/\.(exe|msi|msix|appx)$/i, /(win|windows).*\.zip$/i],
@@ -51,8 +72,9 @@
       if (!release || !release.assets) return null;
       buttons.forEach(function (btn) {
         var asset = pickAsset(release.assets, btn.getAttribute("data-platform"));
-        if (asset) {
-          btn.href = asset.browser_download_url;
+        var href = asset && downloadUrl(asset.browser_download_url);
+        if (href) {
+          btn.href = href;
           btn.title = asset.name;
         }
       });
@@ -65,24 +87,31 @@
     var version = String(raw.version || raw.tag || "").trim();
     var tag = String(raw.tag || (/^v/i.test(version) ? version : "v" + version)).trim();
     var downloads = raw.downloads || {};
+    var vt = raw.virustotal || {};
+    var safeVt = {};
+    Object.keys(vt).forEach(function (k) {
+      var u = allowedUrl(vt[k], VIRUSTOTAL_PREFIX);
+      if (u) safeVt[k] = u;
+    });
     return {
       tag: tag,
       date: raw.date || "",
-      windows: downloads.windows || raw.windows || "",
-      macos: downloads.macos || raw.macos || "",
-      linux: downloads.linux || "",
-      "linux-deb": downloads["linux-deb"] || "",
-      "linux-rpm": downloads["linux-rpm"] || "",
+      windows: downloadUrl(downloads.windows || raw.windows),
+      macos: downloadUrl(downloads.macos || raw.macos),
+      linux: downloadUrl(downloads.linux),
+      "linux-deb": downloadUrl(downloads["linux-deb"]),
+      "linux-rpm": downloadUrl(downloads["linux-rpm"]),
       changelog: raw.changelog || {},
       // From 1.0.4: the same items with a title and a level (3 highlight,
       // 2 normal, 1 minor); older releases only have "changelog".
       notes: Array.isArray(raw.notes) ? raw.notes.filter(function (n) {
         return n && (n.title || n.text);
       }) : [],
-      virustotal: raw.virustotal || {},
+      virustotal: safeVt,
       // From 1.0.6: set only on an early release (the sentence to show).
       earlyRelease: String(raw.early_release || "").trim(),
-      releaseUrl: raw.release_url || RELEASES_URL + "/tag/" + encodeURIComponent(tag)
+      releaseUrl: allowedUrl(raw.release_url, RELEASE_PAGE_PREFIX) ||
+        RELEASES_URL + "/tag/" + encodeURIComponent(tag)
     };
   }
 

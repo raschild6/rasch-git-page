@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>How-to Guides — Rasch-Git</title>
   <meta name="description" content="Practical, example-driven guides for Rasch-Git: Action Scheduler, bulk management, toolbar buttons, Deep Search, external editors, interactive rebase, pull requests, worktrees, git-flow, signed commits, split view and bisect.">
@@ -14,10 +16,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261209">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261210">
 </head>
 <body>
   <header class="navbar">
@@ -692,7 +692,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=20261023"></script>
-  <script src="assets/js/chapters.js?v=20261023"></script>
+  <script src="assets/js/main.js?v=20261210"></script>
+  <script src="assets/js/chapters.js?v=20261210"></script>
 </body>
 </html>

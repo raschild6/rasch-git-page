@@ -12,14 +12,19 @@ Public website for Rasch-Git — a cross-platform Git client. Hosted on GitHub P
 - `about.html` — About the app and contact details
 - `license.html` — License and terms of use
 - `sitemap.xml` — Sitemap listing every page (update it when adding a page)
-- `releases.json` — Release metadata, updated automatically by the CI/CD pipeline from the private app repo
+- `releases.json` — Release metadata, updated automatically by the CI/CD pipeline from the private app repo, with its signature `releases.json.sig` (from 1.1.0; the app checks it: never edit either by hand)
+- `SECURITY.md` — how to report a vulnerability
+- `assets/fonts/` — the self-hosted fonts (Inter, JetBrains Mono; SIL OFL 1.1, licence files alongside)
+- `.github/workflows/pages.yml` — publishes only the public files (pages, `assets/`, `releases.json` + `.sig`) once Pages is switched to GitHub Actions (see the comment at its top); a new top-level file the pages need must be added to its list
 - `docs/analysis/` — Feature documentation used as source of truth for site content
 - `assets/` — CSS, JS, images
 
 ## Important notes
 
 - This is a PUBLIC repo. Everything here is visible to anyone.
-- `releases.json` is the only file updated automatically from the private repo's CI/CD. All other changes are manual.
+- `releases.json` and `releases.json.sig` are the only files updated automatically from the private repo's CI/CD. All other changes are manual.
+- Every page carries the same Content-Security-Policy `<meta>`: scripts, styles, fonts and images only from this site (no inline scripts or `style="…"` attributes), network requests only to this site and `api.github.com`. A new external resource needs that policy changed in every HTML file.
+- Download links come only from this repository's GitHub releases (`assets/js/main.js` drops any other URL from `releases.json` or the API).
 - Download links point to GitHub Releases on this repo, where binaries are uploaded by the CI/CD pipeline.
 - When updating styles or scripts, bump the `?v=` query parameter in all HTML files to bust browser cache.
 
@@ -28,7 +33,7 @@ Public website for Rasch-Git — a cross-platform Git client. Hosted on GitHub P
 - `main` is what GitHub Pages publishes. `dev` collects the page changes for the next app version.
 - Every site PR targets `dev` and is merged there when ready; merging into `dev` does not go live.
 - At an app release, `dev` is merged into `main` (merge commit) with the maintainer's approval, then `main` is merged back into `dev` so it carries the new `releases.json`.
-- The release CI commits `releases.json` to `main` only.
+- The release CI commits `releases.json` (and `releases.json.sig`) to `main` only.
 
 ## Security Guidelines
 
