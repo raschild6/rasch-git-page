@@ -22,11 +22,11 @@ The [notes for the website](#notes-for-the-website) at the end list claims to av
 
 1. [At a glance](#at-a-glance)
 2. [Graph & history](#graph--history) — the virtualized graph, the branch tree, commit details, commit search, Deep Search, blame & file history, compare, guided bisect
-3. [Changes & commits](#changes--commits) — smart diff views, hunk-level staging, commit templates, Git hooks, AI assistant, review-before-commit, conflict resolution and safe checkout
-4. [Branches & safety net](#branches--safety-net) — undo / redo, interactive rebase, git-flow, worktrees, bulk actions
+3. [Changes & commits](#changes--commits) — smart diff views, hunk-level staging, commit templates, Git hooks, AI assistant, review-before-commit, patches, ignore from the changes list, conflict resolution and safe checkout
+4. [Branches & safety net](#branches--safety-net) — undo / redo, recover lost commits (reflog), interactive rebase, git-flow, worktrees, bulk actions
 5. [Many repositories](#many-repositories) — tab groups, split view, drag & drop to open, import workspace, submodules, large files (Git LFS), scheduled actions
 6. [GitHub & GitLab](#github--gitlab) — pull requests, CI / CD status, clone & fork from your account, issues → branches, accounts & SSH keys, commit signing
-7. [Your workspace](#your-workspace) — built-in terminal, custom toolbar buttons, custom themes, interface scale, external programs, guided tour
+7. [Your workspace](#your-workspace) — built-in terminal, command palette, custom toolbar buttons, custom themes, interface scale, external programs, guided tour
 8. [Speed & trust](#speed--trust) — async GUI, auto fetch with progress and cancel, optimize repositories, cross-platform look, updates, logs
 9. [Comparison summary](#comparison-summary)
 10. [Keyboard shortcuts](#keyboard-shortcuts)
@@ -113,6 +113,16 @@ The graph is also where you act on history, with **right-click menus**:
 
 **Where to find it:** The center of each repository tab; right-click a branch / tag label or a commit's dot.
 
+### 56. Graph filters *(new in 1.0.12)*
+
+**In one line:** Focus on the branches and people you care about.
+
+**What it does:** Right-click any branch, in the sidebar or on its label in the graph, and choose **Solo** to see only that branch's history (plus the commit you're on), or **Hide in Graph** to take its own commits out of the way; solo or hide as many as you like. Right-click a commit → **Only Commits by <author>** lists just that person's work, alone or with a branch filter. A strip above the graph shows what is filtered: click a chip to drop it, or **Show All**. Filters are remembered per repository, and a deleted branch simply drops out.
+
+**Why it's different:** the filter changes what git loads, so the lanes stay exact and nothing slows down.
+
+**Accuracy notes:** an author filter shows a plain list without lines (the commits in between aren't shown); the checked-out branch can't be hidden.
+
 ### 15. One tree for every ref
 
 **In one line:** Branches, remotes, tags, stashes and a detached HEAD — in one filterable tree.
@@ -120,6 +130,7 @@ The graph is also where you act on history, with **right-click menus**:
 **What it does:**
 - **What's listed:** local branches (the current one highlighted), remote branches by remote, tags with their hash, and stashes; a detached HEAD is shown explicitly with Git's own wording.
 - **Filter:** a filter box narrows everything as you type.
+- **Pinned branches:** right-click a branch → **Pin to Top** and it stays first in its list (local or its remote), with a pin; select several to pin them together. A deleted branch's pin goes away, a renamed one keeps it.
 - **Actions:** a right-click offers checkout, merge, rebase, fast-forward, pull (even a branch that isn't checked out, via a safe fast-forward), push, rename and delete. Tags can be checked out, pushed or deleted (locally and optionally on the remote).
 
 **Why it's different:**
@@ -175,6 +186,16 @@ The text searches have **Regex**, **Match case**, **Whole word** (branches) and 
 
 **Where to find it:** **Edit → Deep Search…** (`Ctrl+Shift+F`).
 
+### 59. Authors: identity, photos and card *(new in 1.0.12)*
+
+**In one line:** See who really wrote each commit.
+
+**What it does:** Every commit shows the `.mailmap` name, the email, who committed it when that's someone else, and Co-authored-by people as chips. With an account connected to the repository's GitHub, GitHub Enterprise or GitLab, the author's photo replaces the initials in the commit details, blame and File History. Rest the pointer on an author for a card: photo, profile (company, location, a link), how many commits they made in this repository and when the last one was; one click shows **Only Commits by This Author** in the graph, copies their email or searches the text they changed.
+
+**Why it's different:** nothing goes to third-party services like Gravatar, nothing is asked without an account for the host, and each person is looked up once and cached. The first card in a repository runs one git command, the next ones none until something changes.
+
+**Accuracy notes:** on GitHub an author is found through one of their commits already on the server (or a noreply address); GitLab tells who an email belongs to only for public emails.
+
 ### 43. Compare commits & branches *(new in 1.0.9)*
 
 **In one line:** Every file that differs between two commits or two branches — or what a run of commits changed together — with each file's diff.
@@ -191,13 +212,14 @@ The text searches have **Regex**, **Match case**, **Whole word** (branches) and 
 
 **In one line:** Who changed each line and why — and every version of a file, renames included.
 
-**What it does:** **Blame** shows the file with a gutter of author, date and commit next to each block of lines, shaded by age (newer is warmer). Click a line to select its commit in the graph and see its details; *Blame previous revision* steps back past a commit to see what was there before; formatting-only commits listed in `.git-blame-ignore-revs` are skipped. **File History** lists every commit that changed the file — following it across renames — with the change each one made, ready to open, blame at that commit or restore that version (undoable).
+**What it does:** **Blame** shows the file with a gutter of author, date and commit next to each block of lines, shaded by age (newer is warmer). Click a line to select its commit in the graph and see its details; *Blame previous revision* steps back past a commit to see what was there before; formatting-only commits listed in `.git-blame-ignore-revs` are skipped. **File History** lists every commit that changed the file — following it across renames — with the change each one made, ready to open, blame at that commit or restore that version (undoable). **History of selected lines** narrows it to a few lines: select them in a diff or in Blame, right-click → *History of Selected Lines* (`Ctrl+Shift+H`), and the page lists only the commits that changed those lines — following them as they move or the file is renamed — each with its change to just those lines.
 
 **Why it's different:**
 - Many Git GUIs offer blame as a plain, separate window or not at all; here it sits in the main view, linked to the graph and the commit details.
 - File History follows renames and shows each change inline, without a terminal `git log --follow -p`.
+- Line history ("who changed these three lines, and when?") is usually an IDE feature (JetBrains' *Show History for Selection*, GitLens); here it is one right-click in any diff.
 
-**Where to find it:** right-click a file (working changes or a commit's file list) → **Blame** / **File History**; the buttons in the diff header (`Ctrl+B` / `Ctrl+H`); a Deep Search result's menu.
+**Where to find it:** right-click a file (working changes or a commit's file list) → **Blame** / **File History**; the buttons in the diff header (`Ctrl+B` / `Ctrl+H`); a Deep Search result's menu; select lines in a diff or Blame → right-click → **History of Selected Lines** (`Ctrl+Shift+H`).
 
 ---
 
@@ -342,19 +364,49 @@ Beyond commit messages:
 
 **Merge with options.** When you do want something else, right-click a branch → **Merge with Options…** and pick how: **Stage for review** (the default), **Merge commit** (always a merge commit, committed at once with your message), **Fast-forward when possible** (otherwise a merge commit), or **Squash** — every change of the branch staged as one ordinary change, with the commit box already listing the squashed commits; you commit it when ready. A squash that conflicts opens the conflict editor like a merge, and Abort puts everything back. The dialog can remember your choice for each repository; the plain *Merge* entry always stages for review.
 
+**Conflicts known before merging.** *Merge with Options…* tells you, as it opens, whether the merge would conflict and in which files. Right-click any branch → **Check for Conflicts** to ask without merging: the check is a merge done in memory, so nothing in your repository changes.
+
 **Why it's different:**
 - Most GUIs merge and cherry-pick straight into a commit, and you notice problems afterwards.
 - Here nothing lands in history until you have looked at it.
 
-**Where to find it:** Right-click a branch → *Merge* or *Merge with Options…*; right-click a commit → *Cherry-pick*; select several commits, then right-click one → *Cherry-pick N Commits (No Commit)*.
+**Where to find it:** Right-click a branch → *Merge*, *Merge with Options…* or *Check for Conflicts*; right-click a commit → *Cherry-pick*; select several commits, then right-click one → *Cherry-pick N Commits (No Commit)*.
+
+### 53. Patches *(new in 1.0.12)*
+
+**In one line:** Share a change without a remote: save, copy and apply patches.
+
+**What it does:** Save any commit, or a selection of commits, as `.patch` files — one per commit in a folder, or all in one file — or copy them to paste into an email or a ticket. Uncommitted work can be saved the same way: right-click files in the changes panel to save their staged changes, their unstaged changes, or both (new and binary files included). **Repository → Apply Patch…**, or dropping a `.patch` file on the window, first shows the files the patch changes and whether it applies, then applies it to the working tree, stages it, or recreates the original commits with their authors and messages. Choices that can't work right now are disabled with the reason. Applying is undoable, and a conflict while recreating commits opens the conflict editor with Continue, Skip and Abort.
+
+**Why it's different:**
+- Patches are refused up front when your local changes are in the way, instead of leaving a half-applied state.
+- A patch that can't apply is rolled back at once, with git's reason.
+
+**Accuracy notes:** merge commits can't be saved as patches. Applying as commits needs a patch made from commits and no staged changes.
+
+**Where to find it:** right-click commits in the graph → **Save as Patch…** / **Copy as Patch**; right-click files → **Save Changes as Patch…**; **Repository → Apply Patch…**
+
+### 54. Ignore from the changes list *(new in 1.0.12)*
+
+**In one line:** Hide a file, a name, an extension or a folder from Git in two clicks.
+
+**What it does:** Right-click any new or changed file (or a multi-selection) → **Ignore**: this exact file, every file with that name, every file with that extension, its folder, or a pattern you type. Pick where the rule goes: the repository's `.gitignore` (root or the nearest folder's), `.git/info/exclude` for this clone only, or your global ignore file. A live preview says how many of your untracked files it hides. Names with spaces, `#`, `!` or brackets are escaped correctly, and the file keeps its line endings and encoding. For a tracked file you can also stop tracking it while keeping it on disk, with a clear explanation of what happens for others. You can stage the `.gitignore` change, and Undo reverts the whole thing. *Edit .gitignore* opens the file in the built-in editor.
+
+**Where to find it:** right-click files in the changes panel → **Ignore ▸**
+
+### 57. Export Archive *(new in 1.0.12)*
+
+**In one line:** Download any version of the project without leaving the app.
+
+**What it does:** Right-click a commit, branch, remote branch or tag → **Export Archive…** to save its files as a .zip or .tar.gz in a `<repo>-<ref>/` folder, optionally only one folder. Files marked `export-ignore` are left out, and Git LFS files get their real content (or pointers, if you prefer). It runs in the background, can be cancelled, never leaves a half-written file, and ends with **Open Folder**.
 
 ### 8. Conflict resolution with visual editor and auto-stash
 
 **In one line:** Resolve conflicts line by line, and never lose local changes when switching branches.
 
 **What it does:**
-- **Where it opens:** when a merge, pull, rebase, cherry-pick or revert produces conflicts, the tab switches to conflict mode — a list of conflicted and resolved files, plus a three-pane editor (*ours*, *theirs* and the *result*).
-- **Resolving:** take a whole hunk from either side with a checkbox, or single lines with +/−, and the result builds in the order you pick. *Use all ours / theirs* is one click, and *Save & Mark Resolved* marks the file done.
+- **Where it opens:** when a merge, pull, rebase, cherry-pick or revert produces conflicts, the tab switches to conflict mode — the file's conflicts and the merge's other files in a list on the left (it folds away), *A* and *B* side by side, and the *result* below.
+- **Resolving:** **Take A** or **Take B** on a conflict, or single lines with the **+** next to them, and the result builds in the order you pick. The result never shows conflict markers: an open conflict is one highlighted line, with **Accept** when the app has a suggestion. **Resolve Simple Conflicts** settles the obvious ones (identical sides, spaces only, a side that only adds lines); **Resolve with AI** handles the rest if you use the AI assistant. **Save** keeps the markers of conflicts left for later; **Save & Mark Resolved** (once every conflict is resolved) stages the file and opens the next one. *Use All A / B* is one click; Alt+↑/↓ moves between conflicts.
 - **Finishing:** **Esc** pauses conflict mode and you can resume it from the changes panel; *Continue* and *Abort* finish or cancel the operation.
 - **Auto-stash:** checking out a branch with uncommitted changes carries them across, staged and unstaged as they were; they go through the stash only when the new branch touches the same files. If they conflict with the new branch, nothing is half applied: the working tree stays clean, the changes stay in the stash, and you choose to apply and resolve them, switch back to the previous branch with them, or keep them for later.
 - **Stash apply / pop:** all or nothing. If a stash conflicts, resolve it in the same editor; a popped stash leaves the list while you do (your changes are in one place only), and *Abort* puts it back untouched.
@@ -391,6 +443,18 @@ Beyond commit messages:
 
 **Where to find it:** The toolbar's **Undo** / **Redo** buttons, **Edit → Undo / Redo**, or **Ctrl+Z** / **Ctrl+Shift+Z** (**Ctrl+Y**).
 
+### 52. Recover lost commits (Reflog) *(new in 1.0.12)*
+
+**In one line:** Every place HEAD has been, with lost commits one click from a branch again.
+
+**What it does:** **Repository → Reflog…** lists everywhere HEAD — or a branch you pick — has been, newest first: each commit, checkout, reset, rebase, merge and pull, with when it happened. Commits that no branch, tag or remote branch reaches any more (after a hard reset, a deleted branch, an amend or a rebase) are marked **Lost**; tick *Only lost commits* to see just those. Select one to **Show Commit**, **Create Branch Here…** to keep it, check it out, or **Reset** the current branch to it (undoable; Hard asks first). The list loads 500 entries at a time (**Load More** for older ones) and is read in the background.
+
+**Why it's different:**
+- Most Git GUIs leave the reflog to the terminal.
+- Here a lost commit is marked as such and one click from a branch again, through the same undoable actions as the rest of the app.
+
+**Where to find it:** **Repository → Reflog…**
+
 ### 30. Interactive rebase
 
 **In one line:** Reorder, reword, squash or drop commits visually — and undo the whole rebase in one step.
@@ -398,6 +462,7 @@ Beyond commit messages:
 **What it does:**
 - **The editor:** pick a commit and the dialog lists it and every commit after it, newest on top. Drag commits to reorder them and set each one to *pick*, *reword*, *edit*, *squash*, *fixup* or *drop* with a button or a single key (P R E S F D). Reworded commits and squash groups get a message box, pre-filled like Git would; the selected commit's changes are shown below, and a summary says how many commits you will end up with.
 - **Onto another branch:** the dialog's **Onto** field moves the commits on top of another branch, tag or commit while you edit them, in the same run.
+- **Stacked branches:** when other branches point at the commits you edit (a branch built on top of another), the dialog offers **Move the branches stacked on these commits**: they follow the new commits instead of staying on the old ones. One undo puts them all back.
 - **Quick actions:** a commit's right-click menu can reword it, squash or fixup it into its parent, drop it or move it up / down without opening the editor. **Autosquash** places `fixup!` / `squash!` commits automatically.
 - **Warnings first:** commits that are already pushed are marked (rewriting them needs a force-push), and local changes can be stashed for the duration of the rebase with one tick.
 - **Pauses:** a conflict opens the usual conflict editor, showing which step of the rebase you are on, with *Skip This Commit*; a commit marked *edit* stops with a banner above the graph to amend it, then *Continue* or *Abort*; a commit that became empty (its change is already in the new base) says so and offers *Keep Empty Commit* or *Leave It Out*. The banner comes back if you close the app mid-rebase.
@@ -423,7 +488,7 @@ Beyond commit messages:
 - Most Git GUIs need the git-flow extension installed, and their finish runs everything at once: merges are committed, tags created and branches deleted before you see the result.
 - Here it's built in, the plan is shown first, every merge is reviewed like any other merge (or committed automatically if you choose), and a finish interrupted by a conflict or a restart picks up where it stopped.
 
-**Where to find it:** **Repository → Git-flow**; right-click a feature / bugfix / release / hotfix branch in the left panel → **Finish …**.
+**Where to find it:** **Repository → Git-flow**; the **Git-flow** toolbar button, shown in repositories where git-flow is set up (or always / never: **Edit → Custom Toolbar Buttons**); right-click a feature / bugfix / release / hotfix branch in the left panel → **Finish …**.
 
 ### 36. Worktrees
 
@@ -471,7 +536,7 @@ Beyond commit messages:
 
 **In one line:** Organize many repositories into coloured, collapsible groups.
 
-**What it does:** Every repository opens in its own tab, and tabs are restored the next time you start the app: the window opens at once with the repository you were on, and the other tabs open in the background, one at a time. Right-click a tab to create a group or add the tab to one; right-click **Ungrouped** (or an ungrouped tab) to put every repository still in no group into a new group, or into an existing one, in one go. Each group has its own colour: one of 16, or any colour you pick with **Custom…** (it stays readable in light and dark themes). Groups get their own slim row above the repository tabs: each group is a light chip with its colour, name and number of repositories, and the tab row below lists the repositories group by group, each tab with a thin line in its group's colour. Long names keep their beginning and end (`payments…ledger`), the close button appears when you point at a tab, and a middle-click closes it. Rest the pointer on a tab for a moment to see a card with its full name, folder, branch, group and local changes (just passing over the tabs opens nothing); once a card is open, resting on the next tab shows its card. With many repositories open, **Ctrl+P** (or **»** at the end of the tab bar) lists them all by group, hidden ones included: type a few letters and press Enter. Point at a group to see all its repositories, hidden ones included, with their branch, and click one to open it. Click a group to collapse it: its tabs are hidden, but the repositories stay open in the background, ready the moment you bring them back. Or hide only some of them (*Hide Tab*, *Hide Other Tabs*, or untick tabs in the group's menu). A group with hidden tabs shows how many (**+2**); **View → Hidden Tabs** lists every hidden tab and brings any of them back in one click. When every tab is hidden, the window shows them group by group, in the group's colour: type to filter, click a repository to bring its tab back, or **Show Group** for the whole group. Drag a group chip to reorder groups. Group order, hidden tabs and the active tab are all kept across restarts. **Reload Repository** in a tab's right-click menu reopens a repository in place, in the same group and position. Closed one by mistake? **Ctrl+Shift+T** (File → Reopen Closed Tab) brings back the last closed repositories, one at a time, in their pane, position and group. Folders can also be dragged onto the window (see [Drag & drop to open](#22-drag--drop-to-open)).
+**What it does:** Every repository opens in its own tab, and tabs are restored the next time you start the app: the window opens at once with the repository you were on, and the other tabs open in the background, one at a time. Right-click a tab to create a group or add the tab to one; right-click **Ungrouped** (or an ungrouped tab) to put every repository still in no group into a new group, or into an existing one, in one go. Each group has its own colour: one of 16, or any colour you pick with **Custom…** (it stays readable in light and dark themes). Groups get their own slim row above the repository tabs: each group is a light chip with its colour, name and number of repositories, and the tab row below lists the repositories group by group, each tab with a thin line in its group's colour. Long names keep their beginning and end (`payments…ledger`), the close button appears when you point at a tab, and a middle-click closes it. Rest the pointer on a tab for a moment to see a card with its full name, folder, branch, group and local changes (just passing over the tabs opens nothing); once a card is open, resting on the next tab shows its card. With many repositories open, **Ctrl+P** (or **»** at the end of the tab bar) lists them all by group, hidden ones included: type a few letters and press Enter. Point at a group to see all its repositories, hidden ones included, with their branch, and click one to open it. Click a group to collapse it: its tabs are hidden, but the repositories stay open in the background, ready the moment you bring them back. Or hide only some of them (*Hide Tab*, *Hide Other Tabs*, or untick tabs in the group's menu). A group with hidden tabs shows how many (**+2**); **View → Hidden Tabs** lists every hidden tab and brings any of them back in one click. When every tab is hidden, the window shows them group by group, in the group's colour: type to filter, click a repository to bring its tab back, or **Show Group** for the whole group. Drag a group chip to reorder groups. Group order, hidden tabs and the active tab are all kept across restarts. **Reload Repository** in a tab's right-click menu reopens a repository in place, in the same group and position; **Open Folder** shows its folder in Finder, Explorer or your file manager. Closed one by mistake? **Ctrl+Shift+T** (File → Reopen Closed Tab) brings back the last closed repositories, one at a time, in their pane, position and group. Folders can also be dragged onto the window (see [Drag & drop to open](#22-drag--drop-to-open)).
 
 **Why it's different:**
 - Many Git GUIs show one repository per window, or a flat bookmark list.
@@ -534,6 +599,7 @@ Select or deselect repositories one by one or a whole group at a time. Keep the 
 **What it does:**
 - **At a glance:** repositories with submodules get a **SUBMODULES** section in the sidebar. Each submodule shows its state — up to date (with its commit), *modified*, *moved* (checked out at a different commit than the repository records), *not initialised*, *conflict* — and nested submodules are indented under their parent. The tooltip shows the URL, the tracked branch and both commits.
 - **Actions:** initialise or update one submodule or all of them, update to the tip of its tracked branch, sync URLs, set the URL or branch, add a new submodule, remove one cleanly. **Run Command in Each Submodule…** runs a command (for example `git status --short` or `git checkout main`) in every submodule, nested ones too, and shows the output. A submodule with local commits that aren't on any remote is never moved without a warning.
+- **Its own SSH key:** right-click a submodule → **SSH Key…** to pick the key used to fetch it — the same key its own tab uses for its remote. Without one, a submodule on the same host as one of your remotes uses that remote's key; updating several submodules with different keys gives each its own.
 - **Open as a tab:** double-click a submodule to open it in its own tab, right next to its parent and in the same group; the tab reacts to changes immediately, like any other repository.
 - **Readable changes:** a changed submodule in the changes panel says what changed (new commits, modified or untracked content). Opening it shows "moved from abc1234 to def5678" and the list of commits in between, with *Open Submodule*, *Update to Recorded Commit* and *Stage Pointer* — the same for a submodule changed in a commit.
 - **Kept in step:** cloning initialises submodules (a checkbox in the Clone dialog), and an optional setting updates the submodules a pull or checkout moved. A merge conflict on a submodule offers a simple *Use Ours / Use Theirs* choice.
@@ -590,7 +656,7 @@ Scheduled work waits for your own operations, and each change can be undone. A r
 
 **In one line:** Create, review, check out and merge pull requests without leaving the app.
 
-**What it does:** The left panel lists the repository's open pull requests (GitHub) or merge requests (GitLab) with their review and checks state, filtered by *All*, *Created by me*, *Review requested* or *Drafts*. **Create Pull Request** (branch menu) pushes the branch if needed and pre-fills the title and description from its commits and the repository's template, with base branch, draft, reviewers and labels; for any other host it opens the website's new-pull-request page with the same text. Just pushed a new branch? A bar above the graph offers **Create Pull Request…** right away (**Don't Suggest** turns it off). A pull request opens in the main view: its conversation, commits and changed files — diffs in the app's own diff viewer — with comment, approve, request changes and merge (merge, squash or rebase, optionally deleting the branch). **Check Out** brings any pull request to a local branch, including ones from forks.
+**What it does:** The left panel lists the repository's open pull requests (GitHub) or merge requests (GitLab) with their review and checks state, filtered by *All*, *Created by me*, *Review requested* or *Drafts*. **Create Pull Request** (branch menu) pushes the branch if needed and pre-fills the title and description from its commits and the repository's template, with base branch, draft, reviewers and labels; for any other host it opens the website's new-pull-request page with the same text. Just pushed a new branch? A bar above the graph offers **Create Pull Request…** right away (**Don't Suggest** turns it off). A pull request opens in the main view like on the website: its state, author and branches at the top; reviewers with their verdict, labels, linked issues and checks on the side; the conversation with photos, review comments shown with their code; commits with each one's CI state and changed files — diffs in the app's own diff viewer. A merge box says in plain words what is still missing (approval, checks, conflicts) and merges (merge, squash or rebase — the last one used is remembered — optionally deleting the branch); comment, approve or request changes below it. In **Files**, review line by line: the **+** next to a line opens a comment box (Shift+click for a range, **Suggest Change** for replacement text), threads appear under their line with Reply and Resolve, and comments collected with **Add to Review** go out together with **Finish Review** (Comment, Approve or Request Changes); **Viewed** ticks track what you've read. **Check Out** brings any pull request to a local branch, including ones from forks.
 
 **Why it's different:**
 - Most desktop Git GUIs stop at "open in browser"; here the whole loop happens next to the graph.
@@ -637,7 +703,7 @@ Scheduled work waits for your own operations, and each change can be undone. A r
 **In one line:** Your GitHub or GitLab issues next to the graph — start a well-named branch from one in a click, and always see which issue you're working on.
 
 **What it does:**
-- **Your issues, in the app:** an **Issues** tab in the bottom panel lists the repository's open issues — *Assigned to me*, *Created by me*, *Mentioned* (GitHub) or *All open* — with a search, labels in their own colours, assignees and last update. Select one to read it; **New Issue** opens one in seconds.
+- **Your issues, in the app:** an **Issues** tab in the bottom panel lists the repository's open issues — *Assigned to me*, *Created by me*, *Mentioned* (GitHub) or *All open* — with a search, labels in their own colours, assignees and last update. Select one to read the **whole discussion** (comments and changes, with photos) and act on it: **Comment**, **Assign to Me**, change **Labels**, **Close** (as completed or not planned) or **Reopen**; **New Issue** opens one in seconds; the *Closed* filter lists closed ones.
 - **Start a branch from an issue:** **Start Branch** suggests a name such as `feature/123-login-times-out` (or `bugfix/…` for issues labelled as bugs; the pattern is configurable), starting from the default branch or one you pick and remembers which issue the branch is for. Renaming or deleting the branch carries the link along, and undo covers it.
 - **The issue stays in view:** the commit box shows the current branch's issue ("#123 Login times out") — linked explicitly, or recognised from names like `feature/123-…` — with one-click *Insert "Fixes #123"*, open in the browser, link to another issue or unlink.
 - **Issue references everywhere:** `#123` in a commit message becomes a link with the issue's title on hover; commit title templates can use `{issue}` and `{issue_title}`; a new pull request's description gets "Fixes #123" so the issue closes when it merges.
@@ -694,6 +760,22 @@ Scheduled work waits for your own operations, and each change can be undone. A r
 - Here the shell is part of the tab, one per repository, and switches with it.
 
 **Where to find it:** The bottom panel of each repository tab (*Terminal* / *Activity Log*). Close the tabs you don't use with their **×**, reopen them from the **+** at the end of the tab row, and drag them into the order you like; both are kept across sessions.
+
+### 55. Command Palette *(new in 1.0.12)*
+
+**In one line:** Every command, two keys away.
+
+**What it does:** Press **Ctrl+Shift+P** (**Cmd+Shift+P** on Mac) and start typing: every command in the menus and on the toolbar is in one list with its menu path and shortcut ("Repository › Git LFS › Pull LFS Files"), along with your repository's branches ("Switch to Branch › feature/login") and your other open repositories. Typing is forgiving: words in any order, or just initials (`plf` finds Pull LFS Files). Enter runs the command, and the ones you use most come first. Commands that can't run right now are left out, and switching branch keeps your uncommitted changes. It also lists commands from menus that change with the repository (Git-flow, Git LFS, worktrees, themes), as they are at that moment.
+
+**Accuracy note:** branches are the local branches as of the last refresh; remote-only branches are not listed.
+
+**Where to find it:** **Ctrl+Shift+P** or **View → Command Palette…**
+
+### 58. System notifications *(new in 1.0.12)*
+
+**In one line:** Switch apps while it works.
+
+**What it does:** When the window isn't active, the system notifies you when a push, pull, fetch, clone, merge or rebase that took 10 s or more finishes, fails or stops on conflicts, when the CI of your push reports, and when a Manage Branches / Repos run or a scheduled action ends. Clicking it brings you back to that repository. **Edit → Notifications** chooses which; secrets are always masked.
 
 ### 9. Customizable toolbar buttons
 
@@ -945,7 +1027,7 @@ Scheduled work waits for your own operations, and each change can be undone. A r
 - **CI / CD status:** GitHub and GitLab only; no status icons on the commit graph itself (they're in the sidebar and the commit details) and no badge on every commit; commits that exist only locally have no status; *Re-run Failed* on GitHub covers GitHub Actions only; the push notification is in the app's status bar, not a system notification.
 - **Submodules:** undo restores the repository's record of a submodule, not the submodule's own files (*Update* checks it out again); the SSH key chosen for a remote isn't used for submodule URLs; no "run a command in every submodule" (use the terminal).
 - **Clone & fork:** GitHub and GitLab accounts only (Bitbucket and other hosts: paste the URL); Fork & Clone always forks into your own account (forking into an organisation is in *Repository → Fork…*); very large accounts list their first 1000 repositories (500 starred), the rest is reachable through the search; there is no "fetch the full history" button for a shallow clone yet, and a shallow clone limits blame, file history and older history in the graph.
-- **Issues:** GitHub and GitLab only — no external issue trackers, no Bitbucket issues (links open the website); issues can't be edited, commented on or closed in the app ("Fixes #123" closes them when the change merges); *New Issue* takes labels as text and can assign only you; GitLab has no *Mentioned* filter; a branch from an issue starts from the default branch.
+- **Issues:** GitHub and GitLab only — no external issue trackers, no Bitbucket issues (links open the website); issues can be commented on, closed, assigned to you and relabelled in the app, not edited ("Fixes #123" also closes them when the change merges); *New Issue* takes labels as text and can assign only you; GitLab has no *Mentioned* filter; a branch from an issue starts from the default branch.
 - **Pull requests on Bitbucket:** only *Create Pull Request* in the browser; in-app pull requests are GitHub and GitLab. No inline (per-line) review comments yet.
 - **Undo for everything:** stage / unstage and pushes are not undone. Remote changes are never reverted, and the undo history lasts for the current session only.
 - **Search the whole history:** commit search covers the commits loaded so far (the graph loads more as you scroll).
