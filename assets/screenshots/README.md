@@ -1,6 +1,6 @@
 # Screenshots
 
-1600×1000 PNGs of the real app, default **Dark** theme, window filling the screen. They were captured on a virtual display against demo repositories (a fictional "lumen" room-booking service: ~190 commits by 5 authors, feature branches and merges, tags, a remote, stashes and work in progress; plus lumen-web, lumen-docs and infra-deploy, grouped as "Lumen" and "Frontend & Docs"). Numbers refer to the sections of [`docs/analysis/features_overview.md`](../analysis/features_overview.md).
+1600×1000 PNGs of the real app, default **Dark** theme, window filling the screen. They were captured on a virtual display against demo repositories (a fictional "lumen" room-booking service: ~190 commits by 5 authors, feature branches and merges, tags, a remote, stashes and work in progress; plus lumen-web, lumen-docs, infra-deploy, lumen-reports and lumen-pricing (a merge stopped on conflicts), grouped as "Lumen" and "Frontend & Docs"). Numbers refer to the sections of [`docs/analysis/features_overview.md`](../analysis/features_overview.md).
 
 | File | Shows | Feature |
 |---|---|---|
@@ -12,7 +12,7 @@
 | `deep-search.png` | Edit → Deep Search: a file across the whole history | 25 |
 | `diff-split.png`, `diff-inline.png` | Split and Inline diff of a TypeScript commit | 3 |
 | `diff-hunk-staging.png` | Hunk view with *Discard Hunk* / *Stage Hunk* | 3, 16 |
-| `commit-details.png` | Commit details: avatar, SHA, message, changed files | 17 |
+| `commit-details.png` | Commit details: avatar, SHA, message, changed files with the lines added and removed per file and the totals | 17 |
 | `working-changes-tree.png` | Unstaged / staged files as folder trees | 16 |
 | `discard-armed.png` | Two-step discard: the first click turned a file's discard arrow into a red bin | 16 |
 | `bulk-selection-menu.png` | Files selected in both the unstaged and staged lists, right-click: Stash / Stage / Unstage / Discard / Diff Selected | 16 |
@@ -20,7 +20,7 @@
 | `version-source.png` | Repository → Version Source…: auto-detect trace (Helm chart wins over package.json), a file + YAML key, Test result | 12 |
 | `review-before-commit.png` | A merge staged for review, message prefilled, *Abort Merge* | 14 |
 | `undo-redo.png` | Edit menu with *Undo Stash changes* | 13 |
-| `conflict-editor.png` | Three-pane conflict editor (ours / theirs / result) | 8 |
+| `conflict-editor.png` | Conflict editor: conflict list, side A and B with *Take A* / *Take B* and + per line, the result without conflict markers, a suggestion to accept | 8 |
 | `branch-tree-remote-menu.png` | Remote menu: switch HTTPS ↔ SSH, choose SSH key | 15, 24 |
 | `tab-groups.png` | Group row above the repository tabs (slim chips with colour and count) and the card of a group: its repositories, the hidden one, Collapse / Show all | 5 |
 | `tab-hover-card.png` | Resting the pointer on a repository tab: its card with folder, branch, group and local changes | 5 |
@@ -50,10 +50,11 @@
 | `gitflow-start.png`, `gitflow-finish.png` | Git-flow: start a release from develop; the finish plan (merge, tag, back-merge, delete) with the *Fetch first* checkbox | 32 |
 | `pr-list.png` | PULL REQUESTS section: review requested, approved, changes requested, draft | 28 |
 | `pr-create.png` | Create Pull Request: base, title, description, reviewers, labels, commits | 28 |
-| `pr-view.png` | Pull request page: description, comments and reviews, *Check Out* / *Merge* | 28 |
+| `pr-view.png` | Pull request page: header with state and branches, reviewers and their verdict, labels, linked issues, checks, the merge box saying what is missing | 28 |
+| `pr-review-comments.png` | Pull request Files: line-comment threads under their lines, a pending comment and the *Finish Review…* bar | 28 |
 | `ci-status.png` | Commit details with CI checks (failed, running, passed, *Re-run Failed*) and CI marks on the branches | 33 |
 | `clone-from-account.png` | Clone dialog, account tab: organisation repositories, clone options, *Fork & Clone* | 34 |
-| `issues-tab.png` | Issues tab in the bottom panel and the branch's issue chip in the commit box | 35 |
+| `issues-tab.png` | Issues tab: an issue's whole discussion (comments, label and assignee changes) with *Comment*, *Labels* and *Close* | 35 |
 | `deep-search-text.png`, `deep-search-history.png` | Deep Search: text in branches with the *Search in* list open (all / local / current branch, tags, working tree); text in history (any changed line that matches) | 25 |
 | `worktrees.png` | WORKTREES section with two tabs of the same repository | 36 |
 | `commit-signing.png`, `commit-verified.png` | Edit → Commit Signing with an SSH key after a successful test; signature line in the commit details | 37 |
