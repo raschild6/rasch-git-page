@@ -250,7 +250,7 @@
                 <a class="next" href="#one-tree-for-every-ref"><small>Next &rarr;</small><span>One Tree for Every Ref</span></a>
               </nav>
             </article>
-            <article class="feature-view feature-page" id="one-tree-for-every-ref" data-area="graph-history" data-keywords="sidebar left panel branches tags stashes remotes refs filter detached head list pin pinned pin to top favourite favorite starred">
+            <article class="feature-view feature-page" id="one-tree-for-every-ref" data-area="graph-history" data-keywords="sidebar left panel branches tags stashes remotes refs filter detached head list pin pinned pin to top favourite favorite starred upstream tracking branch track set upstream unset stop tracking gone deleted remote branch">
               <p class="feature-crumb"><a href="#graph-history">Graph &amp; History</a><span>2 of 10</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="5" rx="1"/><rect x="13" y="10" width="8" height="4" rx="1"/><rect x="13" y="17" width="8" height="4" rx="1"/><path d="M6 8v11h7M6 12h7"/></svg></span>
@@ -261,9 +261,9 @@
               </div>
               <div class="feature-cols">
                 <div class="feature-main">
-                  <ul class="feature-glance" aria-label="At a glance"><li>Local and remote branches, tags and stashes in one tree.</li><li>A filter box narrows everything as you type.</li><li>Right-click to check out, merge, rebase, pull, push, rename or delete.</li><li>Pin the branches you use most to the top of their list.</li></ul>
+                  <ul class="feature-glance" aria-label="At a glance"><li>Local and remote branches, tags and stashes in one tree.</li><li>A filter box narrows everything as you type.</li><li>Right-click to check out, merge, rebase, pull, push, rename or delete.</li><li>Pin the branches you use most to the top of their list.</li><li>See and change what each branch tracks; deleted remote branches are marked gone.</li></ul>
                   <div class="feature-body">
-                <ul><li><strong>What's listed:</strong> local branches (the current one highlighted), remote branches by remote, tags with their hash, and stashes; a detached HEAD is shown explicitly with Git's own wording.</li><li><strong>Filter:</strong> a filter box narrows everything as you type.</li><li><strong>Actions:</strong> a right-click offers checkout, merge, rebase, fast-forward, pull (even a branch that isn't checked out, via a safe fast-forward), push, rename and delete. Tags can be checked out, pushed or deleted (locally and optionally on the remote).</li><li><strong>Pinned branches:</strong> right-click a branch → <strong>Pin to Top</strong> and it stays first in its list, with a pin; select several to pin them together. A pin follows a rename and goes away when the branch is deleted.</li></ul>
+                <ul><li><strong>What's listed:</strong> local branches (the current one highlighted), remote branches by remote, tags with their hash, and stashes; a detached HEAD is shown explicitly with Git's own wording.</li><li><strong>Filter:</strong> a filter box narrows everything as you type.</li><li><strong>Actions:</strong> a right-click offers checkout, merge, rebase, fast-forward, pull (even a branch that isn't checked out, via a safe fast-forward), push, rename and delete. Tags can be checked out, pushed or deleted (locally and optionally on the remote).</li><li><strong>Pinned branches:</strong> right-click a branch → <strong>Pin to Top</strong> and it stays first in its list, with a pin; select several to pin them together. A pin follows a rename and goes away when the branch is deleted.</li><li><strong>What a branch tracks:</strong> a branch's tooltip names its remote branch; one whose remote branch was deleted says <strong>gone</strong>. Right-click → <strong>Upstream</strong> to track another remote branch of the same name or <strong>Stop Tracking</strong>; right-click any remote branch → <strong>Set as Upstream of</strong> the checked-out branch.</li></ul>
               </div>
                 </div>
                 <aside class="feature-aside" aria-label="One Tree for Every Ref: where to find it">
@@ -285,6 +285,10 @@
                 <figure class="shot">
                   <a href="assets/screenshots/pinned-branches.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot: Pinned branches stay first in the list; Pin to Top in the branch menu"><img src="assets/screenshots/pinned-branches.png" alt="Pinned branches stay first in the list; Pin to Top in the branch menu" width="1600" height="1000" loading="lazy" decoding="async"></a>
                   <figcaption>Pinned branches stay first in the list; Pin to Top in the branch menu</figcaption>
+                </figure>
+                <figure class="shot">
+                  <a href="assets/screenshots/sync-counts-upstream.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot: A branch whose remote branch is gone, its Upstream menu, and the commits to pull and push on the toolbar"><img src="assets/screenshots/sync-counts-upstream.png" alt="A branch whose remote branch is gone, its Upstream menu, and the commits to pull and push on the toolbar" width="1600" height="1000" loading="lazy" decoding="async"></a>
+                  <figcaption>A branch whose remote branch is gone, its Upstream menu, and the commits to pull and push on the toolbar</figcaption>
                 </figure>
               </div>
               <nav class="feature-pager" aria-label="Previous and next feature">
@@ -620,7 +624,7 @@
                 <a class="next" href="#smart-diff-views"><small>Next &rarr;</small><span>Smart Diff Views</span></a>
               </nav>
             </article>
-            <article class="feature-view feature-page" id="smart-diff-views" data-area="changes-commits" data-keywords="diff compare side by side split inline unified syntax highlighting editor edit file image diff picture png compare images minimap">
+            <article class="feature-view feature-page" id="smart-diff-views" data-area="changes-commits" data-keywords="diff compare side by side split inline unified syntax highlighting editor edit file image diff picture png compare images minimap moved code move detection refactor moved lines re-indented">
               <p class="feature-crumb"><a href="#changes-commits">Changes &amp; Commits</a><span>1 of 11</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M6 9h3M6 13h3M15 9h3M15 13h3"/></svg></span>
@@ -633,7 +637,7 @@
                 <div class="feature-main">
                   <ul class="feature-glance" aria-label="At a glance"><li>Hunk, Inline or Split views, syntax highlighting for 24 languages.</li><li>Edit Here: fix a file right in the diff, encoding and line endings kept.</li><li>Image diff: side by side, swipe, onion skin and pixel difference.</li><li>An open diff updates by itself when the file changes.</li></ul>
                   <div class="feature-body">
-                <ul><li><strong>Three views:</strong> <em>Hunk</em> shows only the changed blocks, <em>Inline</em> shows the whole file with changes in place, and <em>Split</em> shows old and new side by side with aligned rows.</li><li><strong>Readability:</strong> syntax highlighting for 24 languages (Python, JavaScript, TypeScript, Java, C/C++, C#, Go, Rust, Kotlin, Swift, Ruby, PHP, SQL, HTML, CSS, JSON, YAML, TOML, XML, Markdown, INI / .env, Dockerfile, Makefile, shell), a minimap of changes, and Ctrl+F search inside the diff.</li><li><strong>Clean copy:</strong> copied code has no <code>+</code> / <code>-</code> prefixes, so it can be pasted straight into an editor.</li><li><strong>Always current:</strong> an open diff updates by itself. A working-tree or staged diff shows the file's new state after a pull, a reset or a change made elsewhere (scroll position kept), and closes when the file has no changes left; a commit's diff opened on a branch tip follows that branch when a fetch or pull brings a newer commit that changes the file.</li></ul>
+                <ul><li><strong>Three views:</strong> <em>Hunk</em> shows only the changed blocks, <em>Inline</em> shows the whole file with changes in place, and <em>Split</em> shows old and new side by side with aligned rows.</li><li><strong>Moved code:</strong> lines that were only moved — elsewhere in the file, even re-indented — get a purple bar on the left, so a refactor reads as a move instead of a deletion and an addition.</li><li><strong>Readability:</strong> syntax highlighting for 24 languages (Python, JavaScript, TypeScript, Java, C/C++, C#, Go, Rust, Kotlin, Swift, Ruby, PHP, SQL, HTML, CSS, JSON, YAML, TOML, XML, Markdown, INI / .env, Dockerfile, Makefile, shell), a minimap of changes, and Ctrl+F search inside the diff.</li><li><strong>Clean copy:</strong> copied code has no <code>+</code> / <code>-</code> prefixes, so it can be pasted straight into an editor.</li><li><strong>Always current:</strong> an open diff updates by itself. A working-tree or staged diff shows the file's new state after a pull, a reset or a change made elsewhere (scroll position kept), and closes when the file has no changes left; a commit's diff opened on a branch tip follows that branch when a fetch or pull brings a newer commit that changes the file.</li></ul>
 <p id="edit-here"><strong>Edit Here.</strong> Fix a file without switching to an IDE. Right-click a changed file → <em>Edit Here</em>, press <strong>Edit</strong> in the diff (Ctrl+E), or right-click a line → <em>Edit Here at Line N</em>: the diff turns into an editor at that line, highlighted.</p>
 <ul><li>Save with <strong>Ctrl+S</strong>: the changes lists update straight away, and back in the diff (Esc or a click on Hunk / Inline / Split) you see your new change at the line you were on.</li><li>The file stays as it was in every other respect: encoding (UTF-8, UTF-16, with or without BOM, Latin-1), line endings (LF, CRLF, CR) and the executable bit.</li><li>Find (Ctrl+F), go to line (Ctrl+G, Cmd+L on macOS), word wrap, auto-indent, line numbers and the same syntax colours as the diff; files up to 10 MB (highlighting up to 2 MB).</li><li>Nothing is lost by accident: switching file, closing the tab or quitting asks to save, and so does a git operation (stage, commit, checkout…) while edits are unsaved. If another program changes the file, the editor reloads it, or asks when you have unsaved edits.</li></ul>
 <p id="image-diff"><strong>Image diff.</strong> Click a changed image (PNG, JPEG, GIF, BMP, WebP, ICO, SVG, TIFF where supported) — in the working tree, the staged changes, a commit or a stash — and see it before and after, right in the app: When the two versions differ in size, align them <strong>top left</strong> or <strong>centred</strong> for Swipe, Onion skin and Difference.</p>
@@ -669,6 +673,10 @@
                 <figure class="shot">
                   <a href="assets/screenshots/image-diff-swipe.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot: Image diff in Swipe mode: the old version on one side of the slider, the new one on the other"><img src="assets/screenshots/image-diff-swipe.png" alt="Image diff in Swipe mode: the old version on one side of the slider, the new one on the other" width="1600" height="1000" loading="lazy" decoding="async"></a>
                   <figcaption>Image diff in Swipe mode: the old version on one side of the slider, the new one on the other</figcaption>
+                </figure>
+                <figure class="shot">
+                  <a href="assets/screenshots/moved-code.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot: Moved code: the function that moved (and was re-indented) is marked with a purple bar"><img src="assets/screenshots/moved-code.png" alt="Moved code: the function that moved (and was re-indented) is marked with a purple bar" width="1600" height="1000" loading="lazy" decoding="async"></a>
+                  <figcaption>Moved code: the function that moved (and was re-indented) is marked with a purple bar</figcaption>
                 </figure>
               </div>
               <nav class="feature-pager" aria-label="Previous and next feature">
@@ -813,7 +821,7 @@
                 <a class="next" href="#review-before-commit"><small>Next &rarr;</small><span>Review Before Commit</span></a>
               </nav>
             </article>
-            <article class="feature-view feature-page" id="review-before-commit" data-area="changes-commits" data-keywords="merge cherry-pick no-commit review staged abort merge commit multiple commits pick squash merge no-ff fast-forward merge options merge commit conflict check predict conflicts before merging will it conflict preview">
+            <article class="feature-view feature-page" id="review-before-commit" data-area="changes-commits" data-keywords="merge cherry-pick no-commit review staged abort merge commit multiple commits pick squash merge no-ff fast-forward merge options merge commit conflict check predict conflicts before merging will it conflict preview cherry-pick check revert check">
               <p class="feature-crumb"><a href="#changes-commits">Changes &amp; Commits</a><span>5 of 11</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
@@ -824,13 +832,13 @@
               </div>
               <div class="feature-cols">
                 <div class="feature-main">
-                  <ul class="feature-glance" aria-label="At a glance"><li>Merges and cherry-picks stop with the changes staged and the message pre-filled.</li><li>Review, adjust, then Commit; Abort discards it.</li><li>Several commits can be cherry-picked together, oldest first.</li><li>"Already up to date" merges never make an empty commit.</li><li>Merge with Options…: squash, merge commit or fast-forward when you choose.</li><li>Check for Conflicts tells you before merging which files would conflict.</li></ul>
+                  <ul class="feature-glance" aria-label="At a glance"><li>Merges and cherry-picks stop with the changes staged and the message pre-filled.</li><li>Review, adjust, then Commit; Abort discards it.</li><li>Several commits can be cherry-picked together, oldest first.</li><li>"Already up to date" merges never make an empty commit.</li><li>Merge with Options…: squash, merge commit or fast-forward when you choose.</li><li>Check for Conflicts tells you before merging, cherry-picking or reverting which files would conflict.</li></ul>
                   <div class="feature-body">
                 <p>Merging a branch or cherry-picking a commit applies the changes to the staging area with the commit message pre-filled, and stops there. You review the result, adjust it if needed, and press <strong>Commit</strong> when you're happy; <strong>Abort Merge</strong> discards it. A merge that would change nothing ("already up to date") is detected and reported instead of producing an empty merge commit.</p>
                 <p>Several commits can be cherry-picked together (select them with Ctrl+click or Shift+click): they are applied oldest first and their changes add up in the changes panel, still without a commit. If local changes would get in the way, the app says which files before touching anything.</p>
                 <p>If a commit conflicts, the conflict editor opens and <strong>Continue Cherry-pick</strong> goes on with the commits still to apply (the panel says which commit stopped and how many are left), while <strong>Abort</strong> puts back exactly what was there before, including changes you had already staged.</p>
                 <p><strong>Merge with options.</strong> When you do want something else, right-click a branch → <strong>Merge with Options…</strong>: <em>Stage for review</em> (the default), <em>Merge commit</em> (always a merge commit, with your message), <em>Fast-forward when possible</em>, or <em>Squash</em> — every change of the branch staged as one change, with the commit box listing the squashed commits. The dialog can remember your choice for each repository.</p>
-                <p><strong>Know before you merge.</strong> The Merge with Options… dialog says whether the merge will be clean or which files would conflict, and right-click a branch → <strong>Check for Conflicts</strong> answers the same question without merging anything: your files and branches are not touched.</p>
+                <p><strong>Know before you merge.</strong> The Merge with Options… dialog says whether the merge will be clean or which files would conflict, and right-click a branch → <strong>Check for Conflicts</strong> answers the same question without merging anything: your files and branches are not touched. For a single commit, right-click it → <strong>Check for Conflicts</strong> → <em>If I Cherry-pick</em> or <em>If I Revert</em>.</p>
               </div>
                 </div>
                 <aside class="feature-aside" aria-label="Review Before Commit: where to find it">
@@ -852,6 +860,10 @@
                 <figure class="shot">
                   <a href="assets/screenshots/merge-forecast.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot: Merge with Options… says which files would conflict before you merge"><img src="assets/screenshots/merge-forecast.png" alt="Merge with Options… says which files would conflict before you merge" width="1600" height="1000" loading="lazy" decoding="async"></a>
                   <figcaption>Merge with Options… says which files would conflict before you merge</figcaption>
+                </figure>
+                <figure class="shot">
+                  <a href="assets/screenshots/pick-check.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot: Check for Conflicts on a commit: the cherry-pick would conflict in one file, and nothing was changed"><img src="assets/screenshots/pick-check.png" alt="Check for Conflicts on a commit: the cherry-pick would conflict in one file, and nothing was changed" width="1600" height="1000" loading="lazy" decoding="async"></a>
+                  <figcaption>Check for Conflicts on a commit: the cherry-pick would conflict in one file, and nothing was changed</figcaption>
                 </figure>
               </div>
               <nav class="feature-pager" aria-label="Previous and next feature">
@@ -2391,7 +2403,7 @@
                 <a class="next" href="#auto-fetch-with-real-progress-cancel"><small>Next &rarr;</small><span>Auto Fetch with Progress &amp; Cancel</span></a>
               </nav>
             </article>
-            <article class="feature-view feature-page" id="auto-fetch-with-real-progress-cancel" data-area="speed-trust" data-keywords="fetch automatic periodic interval background other tabs progress bar percentage cancel stop abort kill update remote sync terminal outside external refresh offline">
+            <article class="feature-view feature-page" id="auto-fetch-with-real-progress-cancel" data-area="speed-trust" data-keywords="ahead behind commits to pull push count badge fetch automatic periodic interval background other tabs progress bar percentage cancel stop abort kill update remote sync terminal outside external refresh offline">
               <p class="feature-crumb"><a href="#speed-trust">Speed &amp; Trust</a><span>2 of 7</span></p>
               <div class="feature-detail-head">
                 <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/><path d="M12 8v4l2.5 2.5"/></svg></span>
@@ -2402,7 +2414,7 @@
               </div>
               <div class="feature-cols">
                 <div class="feature-main">
-                  <ul class="feature-glance" aria-label="At a glance"><li>The repository you look at is fetched on tab switch and at an interval you choose; the other open ones slowly in the background.</li><li>Commits and branches made in a terminal or an IDE show up on their own.</li><li>Long operations show Git's real percentage, not a fake spinner.</li><li>Cancel kills the running Git process, and the repository is refreshed after.</li></ul>
+                  <ul class="feature-glance" aria-label="At a glance"><li>The repository you look at is fetched on tab switch and at an interval you choose; the other open ones slowly in the background.</li><li>Commits and branches made in a terminal or an IDE show up on their own.</li><li>Long operations show Git's real percentage, not a fake spinner.</li><li>Cancel kills the running Git process, and the repository is refreshed after.</li><li>Pull and Push show how many commits wait on the remote or here.</li></ul>
                   <div class="feature-body">
                 <p>The repository you are looking at is fetched (every branch of every remote) when you stay on its tab and periodically at an interval you choose; you can also fetch on demand. The other open repositories are fetched too, slowly and one at a time, while you aren't running an operation (every 10 minutes by default; per repository from the tab's right-click menu). Automatic fetches pause while the app is in the background, skip a repository fetched moments ago, and back off when the server can't be reached. Commits, branches and fetches made outside the app — in a terminal or an IDE — show up in the graph on their own within a second or two.</p>
                 <p>Long operations (clone, fetch, pull, push, slow checkouts, merges) show Git's own progress as a real percentage in the toolbar, not a fake spinner. The cancel button next to the spinner kills the running Git process tree, so an operation can be stopped in the middle, and the repository is refreshed afterwards.</p>

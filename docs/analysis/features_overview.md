@@ -131,6 +131,7 @@ The graph is also where you act on history, with **right-click menus**:
 - **What's listed:** local branches (the current one highlighted), remote branches by remote, tags with their hash, and stashes; a detached HEAD is shown explicitly with Git's own wording.
 - **Filter:** a filter box narrows everything as you type.
 - **Pinned branches:** right-click a branch → **Pin to Top** and it stays first in its list (local or its remote), with a pin; select several to pin them together. A deleted branch's pin goes away, a renamed one keeps it.
+- **What a branch tracks:** a local branch's tooltip names its upstream; one whose remote branch was deleted (and pruned) says **gone**. Right-click → **Upstream ▸ Track origin/…** or **Stop Tracking**; right-click any remote branch → **Set as Upstream of** the checked-out branch.
 - **Actions:** a right-click offers checkout, merge, rebase, fast-forward, pull (even a branch that isn't checked out, via a safe fast-forward), push, rename and delete. Tags can be checked out, pushed or deleted (locally and optionally on the remote).
 
 **Why it's different:**
@@ -247,6 +248,7 @@ The text searches have **Regex**, **Match case**, **Whole word** (branches) and 
 - **Three views:** *Hunk* shows only the changed blocks, *Inline* shows the whole file with changes in place, and *Split* shows old and new side by side with aligned rows.
 - **Readability:** syntax highlighting for 24 languages (Python, JavaScript, TypeScript, Java, C/C++, C#, Go, Rust, Kotlin, Swift, Ruby, PHP, SQL, HTML, CSS, JSON, YAML, TOML, XML, Markdown, INI / `.env`, Dockerfile, Makefile, shell), a minimap of changes, and Ctrl+F search inside the diff.
 - **Clean copy:** copied code has no `+` / `-` prefixes, so it can be pasted straight into an editor.
+- **Moved code:** lines that were only moved — elsewhere in the file, even re-indented — get a purple bar on the left and a purple + / −, so a refactor reads as a move instead of a deletion and an addition (blocks of three lines or more).
 - **Image diff:** click a changed image (PNG, JPEG, GIF, BMP, WebP, ICO, SVG, TIFF where supported) — in the working tree, the staged changes, a commit or a stash — and see it before and after, right in the app:
   - *Side by side* with size and file size ("Before 640×480 · 34 KB"), zoom and scrolling kept in step;
   - *Swipe*: a slider shows the old version on one side of the line and the new one on the other;
@@ -364,7 +366,7 @@ Beyond commit messages:
 
 **Merge with options.** When you do want something else, right-click a branch → **Merge with Options…** and pick how: **Stage for review** (the default), **Merge commit** (always a merge commit, committed at once with your message), **Fast-forward when possible** (otherwise a merge commit), or **Squash** — every change of the branch staged as one ordinary change, with the commit box already listing the squashed commits; you commit it when ready. A squash that conflicts opens the conflict editor like a merge, and Abort puts everything back. The dialog can remember your choice for each repository; the plain *Merge* entry always stages for review.
 
-**Conflicts known before merging.** *Merge with Options…* tells you, as it opens, whether the merge would conflict and in which files. Right-click any branch → **Check for Conflicts** to ask without merging: the check is a merge done in memory, so nothing in your repository changes.
+**Conflicts known before merging.** *Merge with Options…* tells you, as it opens, whether the merge would conflict and in which files. Right-click any branch → **Check for Conflicts** to ask without merging: the check is a merge done in memory, so nothing in your repository changes. Right-click a commit → **Check for Conflicts ▸ If I Cherry-pick / If I Revert** does the same for a single commit.
 
 **Why it's different:**
 - Most GUIs merge and cherry-pick straight into a commit, and you notice problems afterwards.
@@ -858,6 +860,8 @@ Scheduled work waits for your own operations, and each change can be undone. A r
 **In one line:** Always up to date, real progress bars, and a cancel button that actually stops Git.
 
 **What it does:** The repository you are looking at is fetched (every branch of every remote) when you stay on its tab and periodically at an interval you choose; you can also fetch on demand. The other open repositories are fetched too, slowly and one at a time, while you aren't running an operation (every 10 minutes by default; per repository from the tab's right-click menu). Automatic fetches pause while the app is in the background, skip a repository fetched moments ago, and back off when the server can't be reached. Commits, branches and fetches made outside the app — in a terminal or an IDE — show up in the graph on their own within a second or two. Long operations (clone, fetch, pull, push, slow checkouts, merges) show Git's own progress as a real percentage in the toolbar, not a fake spinner. The cancel button next to the spinner kills the running Git process tree, so an operation can be stopped in the middle, and the repository is refreshed afterwards.
+
+**Commits to pull and push:** a small number on the toolbar's **Pull** and **Push** says how many commits of the current branch are on its remote branch and not here, or here and not on the remote, as of the last fetch (no number when the branch has no upstream). Hover for the remote branch's name.
 
 **Why it's different:**
 - Many clients either don't auto-fetch, or fetch every open repository at once in the background.

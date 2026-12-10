@@ -83,6 +83,9 @@
 | `line-history.png` | File History in lines mode: the commits that changed a range of lines of a file, with the selected commit's change to those lines | 27 |
 | `pinned-branches.png` | Two pinned branches first in the branch list, and the branch right-click menu with *Pin to Top* | 15 |
 | `merge-forecast.png` | Merge with Options…: the warning listing the files where conflicts are expected before merging | 14 |
+| `sync-counts-upstream.png` | The Pull and Push buttons with count badges (1 to pull, 2 to push) and a branch whose remote branch was deleted marked "gone", with its right-click Upstream submenu open | 15, 7 |
+| `moved-code.png` | A diff where a function moved and was re-indented: moved lines carry a purple bar, the one edited line stays plain red / green | 3 |
+| `pick-check.png` | "Conflicts Expected": Check for Conflicts → If I Cherry-pick lists the file that would conflict, nothing changed | 14 |
 | `about-license.png` | Help → About with the license notice | — |
 
 Dialogs are shown over the dimmed app with a drop shadow, as the operating system presents them; the capture ran without a window manager, so window title bars aren't drawn. The AI shots show answers written for the demo (based on real model answers of an earlier capture), since no model runs during the capture. Names, e-mail addresses, the sign-in code, the release in the update dialog and the pull requests, CI checks, issues and account repositories are demo data.
