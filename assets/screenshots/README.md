@@ -86,6 +86,8 @@
 | `sync-counts-upstream.png` | The Pull and Push buttons with count badges (1 to pull, 2 to push) and a branch whose remote branch was deleted marked "gone", with its right-click Upstream submenu open | 15, 7 |
 | `moved-code.png` | A diff where a function moved and was re-indented: moved lines carry a purple bar, the one edited line stays plain red / green | 3 |
 | `pick-check.png` | "Conflicts Expected": Check for Conflicts → If I Cherry-pick lists the file that would conflict, nothing changed | 14 |
+| `gitignore-templates.png` | Repository → Add .gitignore Template: Python, macOS and VS Code ticked, the preview of the rules to add | 54 |
+| `first-parent.png` | View → First-Parent History on the demo repository: the "History: first parent" chip above the graph | 56 |
 | `about-license.png` | Help → About with the license notice | — |
 
 Dialogs are shown over the dimmed app with a drop shadow, as the operating system presents them; the capture ran without a window manager, so window title bars aren't drawn. The AI shots show answers written for the demo (based on real model answers of an earlier capture), since no model runs during the capture. Names, e-mail addresses, the sign-in code, the release in the update dialog and the pull requests, CI checks, issues and account repositories are demo data.
