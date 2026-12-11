@@ -54,6 +54,7 @@
 | `pr-review-comments.png` | Pull request Files: line-comment threads under their lines, a pending comment and the *Finish Review…* bar | 28 |
 | `ci-status.png` | Commit details with CI checks (failed, running, passed, *Re-run Failed*) and CI marks on the branches | 33 |
 | `clone-from-account.png` | Clone dialog, account tab: organisation repositories, clone options, *Fork & Clone* | 34 |
+| `clone-several.png` | Clone dialog, account tab: three repositories ticked, *Open in group → New group…* "Payments", **Clone 3** | 34 |
 | `issues-tab.png` | Issues tab: an issue's whole discussion (comments, label and assignee changes) with *Comment*, *Labels* and *Close* | 35 |
 | `deep-search-text.png`, `deep-search-history.png` | Deep Search: text in branches with the *Search in* list open (all / local / current branch, tags, working tree); text in history (any changed line that matches) | 25 |
 | `worktrees.png` | WORKTREES section with two tabs of the same repository | 36 |
