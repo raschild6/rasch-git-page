@@ -27,6 +27,21 @@
 
   var GROUP_ORDER = ["New Features", "Bug Fixes", "Improvements"];
 
+  // Releases older than this version no longer have downloads (their
+  // installers were removed from GitHub releases; the notes stay).
+  var DOWNLOADS_FROM = "1.0.12";
+
+  function olderThan(tag, version) {
+    var pa = String(tag).replace(/^v/i, "").split(/[.-]/);
+    var pb = String(version).split(/[.-]/);
+    for (var i = 0; i < Math.max(pa.length, pb.length); i++) {
+      var na = parseInt(pa[i], 10) || 0;
+      var nb = parseInt(pb[i], 10) || 0;
+      if (na !== nb) return na < nb;
+    }
+    return false;
+  }
+
   // Keys of "virustotal", in display order.
   var VT_LABELS = [["windows", "Windows"], ["macos", "macOS"],
     ["linux", "Linux AppImage"], ["linux-deb", "Linux .deb"], ["linux-rpm", "Linux .rpm"]];
@@ -137,6 +152,14 @@
         el("strong", { text: "Early release. " }),
         document.createTextNode(release.earlyRelease)
       ]));
+    }
+    if (olderThan(release.tag, DOWNLOADS_FROM)) {
+      container.appendChild(el("p", { class: "early-notice archived-notice" }, [
+        el("strong", { text: "No longer available. " }),
+        document.createTextNode("This version can't be downloaded any more: install the latest version, which has every change listed here. ")
+      ]));
+      container.appendChild(changelog);
+      return;
     }
     container.appendChild(buttons);
     if (linuxPackages) container.appendChild(linuxPackages);
