@@ -1,5 +1,259 @@
 [
   {
+    "version": "1.1.0",
+    "tag": "v1.1.0",
+    "date": "2026-12-11",
+    "downloads": {
+      "windows": "https://github.com/raschild6/rasch-git-page/releases/download/v1.1.0/RaschildGitManager-1.1.0-windows-x64-setup.exe",
+      "macos": "https://github.com/raschild6/rasch-git-page/releases/download/v1.1.0/RaschildGitManager-1.1.0-macos-arm64.dmg",
+      "linux": "https://github.com/raschild6/rasch-git-page/releases/download/v1.1.0/RaschildGitManager-1.1.0-linux-x86_64.AppImage",
+      "linux-deb": "https://github.com/raschild6/rasch-git-page/releases/download/v1.1.0/raschild-git-manager_1.1.0-1_amd64.deb",
+      "linux-rpm": "https://github.com/raschild6/rasch-git-page/releases/download/v1.1.0/raschild-git-manager-1.1.0-1.x86_64.rpm"
+    },
+    "changelog": {
+      "New Features": [
+        "Review pull requests line by line: In a pull request's Files, click + next to a line to comment, reply or resolve threads; collect comments in a review and finish it with Approve or Request Changes.",
+        "Manage pull requests from the page: Close or reopen a pull request, switch it between draft and ready, change reviewers, assignees and labels, and tick the files you have already viewed.",
+        "Check for conflicts before merging: Merge with Options says whether the merge would conflict and in which files; right-click a branch → Check for Conflicts to ask without merging.",
+        "Pinned branches: Right-click a branch in the sidebar → Pin to Top: it stays first in its list, also several at once; a deleted branch's pin goes away.",
+        "History of selected lines: Select lines in a diff or in Blame, right-click → History of Selected Lines (Ctrl+Shift+H) to see only the commits that changed them, each with its change.",
+        "Choose what a branch tracks: Right-click a branch → Upstream to track a remote branch or stop tracking; a branch whose remote branch was deleted is marked gone.",
+        "Commits to pull and push, counted: Pull and Push show how many commits wait on the remote or here, as of the last fetch.",
+        "Check a cherry-pick or revert first: Right-click a commit → Check for Conflicts to see whether picking or reverting it would conflict, without changing anything.",
+        "Moved code stands out: Lines that were only moved, even re-indented, are marked with a purple bar in the diff.",
+        "AI commit messages follow your rules: When AGENTS.md, CLAUDE.md or Copilot's instructions say how to write commit messages, the AI commit message follows them; turn it off in AI Settings.",
+        ".gitignore templates: Repository → Add .gitignore Template adds the usual ignore rules for common languages, tools and systems; a new repository offers it right away.",
+        "First-parent history: View → First-Parent History follows each branch's own line, so merges show as single commits and a busy main stays readable.",
+        "Clone several repositories at once: In File → Clone, tick the repositories of your account and clone them all in one go; Options → Open in group → New group puts them in a new group."
+      ],
+      "Bug Fixes": [
+        "Safer updates: The app now checks that the list of updates really comes from the official releases, and installs only verified installers from the official download page.",
+        "Programs in a repository are never run by a click: Clicking a program, script, shortcut or link in a list of changes no longer opens it; Open with System Default asks first.",
+        "Discard asks when it can't be undone: Discard, Reset (hard) and Stash now stop and ask before removing changes that Undo couldn't bring back, for example very large files.",
+        "Force Push never overwrites others' work: Force Push now asks first, and is refused when someone pushed to the branch after your last fetch: fetch, look at their commits, then decide.",
+        "Author card text no longer overlaps: Long lines in the author card (company, commit count) wrap cleanly instead of being drawn over each other when the card opens near the bottom of the screen.",
+        "Sign-in tokens are shared less: Your account tokens are now given only to the git commands that contact a server, and only for that repository's hosts.",
+        "Checkout never undoes files saved meanwhile: When local changes set aside during a checkout can't be put back, files another program saved in the meantime are no longer reset; your changes stay in the stash.",
+        "Private temporary files: Downloaded updates and files opened from history are kept in a folder only you can access.",
+        "Safer handling of names, server pages and large files: Branch, tag and remote names starting with a dash are refused, server pages never lead elsewhere, and very large conflict files open in an external editor.",
+        "Clone window fits the screen: The Clone window no longer cuts labels or buttons on smaller screens, and its options are laid out without overlapping.",
+        "The conflict editor names the incoming branch"
+      ],
+      "Improvements": [
+        "A clearer conflict editor: Take A or Take B on each conflict, pick single lines with +, see the result without conflict markers, and let Resolve Simple Conflicts handle the obvious ones; Save keeps the markers of conflicts left.",
+        "A clearer pull request page: A pull request now shows its reviewers and their verdict, labels, linked issues and checks at a glance, a conversation with photos, and a merge box that says what is still missing.",
+        "Richer commit details and file cards: A commit's files show the lines added and removed, with the total above; submodule and Git LFS changes open a clearer card with before and after side by side.",
+        "Issues: the whole discussion and actions: Select an issue to read every comment and change; comment, assign it to yourself, change its labels or close it without leaving the app.",
+        "Interactive rebase moves stacked branches: When other branches point at the commits you edit, tick Move the stacked branches and they follow the new commits.",
+        "Export Full Logs says what the file holds",
+        "Clearer check boxes in lists"
+      ]
+    },
+    "notes": [
+      {
+        "kind": "new",
+        "level": 3,
+        "title": "Review pull requests line by line",
+        "text": "In a pull request's Files, click + next to a line to comment, reply or resolve threads; collect comments in a review and finish it with Approve or Request Changes."
+      },
+      {
+        "kind": "improve",
+        "level": 3,
+        "title": "A clearer conflict editor",
+        "text": "Take A or Take B on each conflict, pick single lines with +, see the result without conflict markers, and let Resolve Simple Conflicts handle the obvious ones; Save keeps the markers of conflicts left."
+      },
+      {
+        "kind": "improve",
+        "level": 3,
+        "title": "A clearer pull request page",
+        "text": "A pull request now shows its reviewers and their verdict, labels, linked issues and checks at a glance, a conversation with photos, and a merge box that says what is still missing."
+      },
+      {
+        "kind": "new",
+        "level": 2,
+        "title": "Manage pull requests from the page",
+        "text": "Close or reopen a pull request, switch it between draft and ready, change reviewers, assignees and labels, and tick the files you have already viewed."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Richer commit details and file cards",
+        "text": "A commit's files show the lines added and removed, with the total above; submodule and Git LFS changes open a clearer card with before and after side by side."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Issues: the whole discussion and actions",
+        "text": "Select an issue to read every comment and change; comment, assign it to yourself, change its labels or close it without leaving the app."
+      },
+      {
+        "kind": "fix",
+        "level": 2,
+        "title": "Author card text no longer overlaps",
+        "text": "Long lines in the author card (company, commit count) wrap cleanly instead of being drawn over each other when the card opens near the bottom of the screen."
+      },
+      {
+        "kind": "fix",
+        "level": 3,
+        "title": "Safer updates",
+        "text": "The app now checks that the list of updates really comes from the official releases, and installs only verified installers from the official download page."
+      },
+      {
+        "kind": "fix",
+        "level": 3,
+        "title": "Programs in a repository are never run by a click",
+        "text": "Clicking a program, script, shortcut or link in a list of changes no longer opens it; Open with System Default asks first."
+      },
+      {
+        "kind": "fix",
+        "level": 3,
+        "title": "Discard asks when it can't be undone",
+        "text": "Discard, Reset (hard) and Stash now stop and ask before removing changes that Undo couldn't bring back, for example very large files."
+      },
+      {
+        "kind": "fix",
+        "level": 3,
+        "title": "Force Push never overwrites others' work",
+        "text": "Force Push now asks first, and is refused when someone pushed to the branch after your last fetch: fetch, look at their commits, then decide."
+      },
+      {
+        "kind": "fix",
+        "level": 2,
+        "title": "Sign-in tokens are shared less",
+        "text": "Your account tokens are now given only to the git commands that contact a server, and only for that repository's hosts."
+      },
+      {
+        "kind": "fix",
+        "level": 2,
+        "title": "Checkout never undoes files saved meanwhile",
+        "text": "When local changes set aside during a checkout can't be put back, files another program saved in the meantime are no longer reset; your changes stay in the stash."
+      },
+      {
+        "kind": "fix",
+        "level": 2,
+        "title": "Private temporary files",
+        "text": "Downloaded updates and files opened from history are kept in a folder only you can access."
+      },
+      {
+        "kind": "fix",
+        "level": 2,
+        "title": "Safer handling of names, server pages and large files",
+        "text": "Branch, tag and remote names starting with a dash are refused, server pages never lead elsewhere, and very large conflict files open in an external editor."
+      },
+      {
+        "kind": "improve",
+        "level": 1,
+        "title": "",
+        "text": "Export Full Logs says what the file holds"
+      },
+      {
+        "kind": "new",
+        "level": 2,
+        "title": "Check for conflicts before merging",
+        "text": "Merge with Options says whether the merge would conflict and in which files; right-click a branch → Check for Conflicts to ask without merging."
+      },
+      {
+        "kind": "improve",
+        "level": 2,
+        "title": "Interactive rebase moves stacked branches",
+        "text": "When other branches point at the commits you edit, tick Move the stacked branches and they follow the new commits."
+      },
+      {
+        "kind": "fix",
+        "level": 1,
+        "title": "",
+        "text": "The conflict editor names the incoming branch"
+      },
+      {
+        "kind": "new",
+        "level": 2,
+        "title": "Pinned branches",
+        "text": "Right-click a branch in the sidebar → Pin to Top: it stays first in its list, also several at once; a deleted branch's pin goes away."
+      },
+      {
+        "kind": "new",
+        "level": 2,
+        "title": "History of selected lines",
+        "text": "Select lines in a diff or in Blame, right-click → History of Selected Lines (Ctrl+Shift+H) to see only the commits that changed them, each with its change."
+      },
+      {
+        "kind": "new",
+        "level": 2,
+        "title": "Choose what a branch tracks",
+        "text": "Right-click a branch → Upstream to track a remote branch or stop tracking; a branch whose remote branch was deleted is marked gone."
+      },
+      {
+        "kind": "new",
+        "level": 2,
+        "title": "Commits to pull and push, counted",
+        "text": "Pull and Push show how many commits wait on the remote or here, as of the last fetch."
+      },
+      {
+        "kind": "new",
+        "level": 2,
+        "title": "Check a cherry-pick or revert first",
+        "text": "Right-click a commit → Check for Conflicts to see whether picking or reverting it would conflict, without changing anything."
+      },
+      {
+        "kind": "new",
+        "level": 2,
+        "title": "Moved code stands out",
+        "text": "Lines that were only moved, even re-indented, are marked with a purple bar in the diff."
+      },
+      {
+        "kind": "new",
+        "level": 2,
+        "title": "AI commit messages follow your rules",
+        "text": "When AGENTS.md, CLAUDE.md or Copilot's instructions say how to write commit messages, the AI commit message follows them; turn it off in AI Settings."
+      },
+      {
+        "kind": "new",
+        "level": 2,
+        "title": ".gitignore templates",
+        "text": "Repository → Add .gitignore Template adds the usual ignore rules for common languages, tools and systems; a new repository offers it right away."
+      },
+      {
+        "kind": "new",
+        "level": 2,
+        "title": "First-parent history",
+        "text": "View → First-Parent History follows each branch's own line, so merges show as single commits and a busy main stays readable."
+      },
+      {
+        "kind": "improve",
+        "level": 1,
+        "title": "",
+        "text": "Clearer check boxes in lists"
+      },
+      {
+        "kind": "new",
+        "level": 2,
+        "title": "Clone several repositories at once",
+        "text": "In File → Clone, tick the repositories of your account and clone them all in one go; Options → Open in group → New group puts them in a new group."
+      },
+      {
+        "kind": "fix",
+        "level": 2,
+        "title": "Clone window fits the screen",
+        "text": "The Clone window no longer cuts labels or buttons on smaller screens, and its options are laid out without overlapping."
+      }
+    ],
+    "virustotal": {
+      "windows": "https://www.virustotal.com/gui/file/1813d0eb4ea85b68343f1f44a3c45a863eb21543afce87fa58f6626e73601492",
+      "macos": "https://www.virustotal.com/gui/file/4bc6161e2c9c975512ff1049e03327342e6345e6c1d3884fb82c2e114750fca7",
+      "linux": "https://www.virustotal.com/gui/file/0bf7e50bf27abedc9195e33cb3144f59b99849906d6a37a05b5638232d32a6cf",
+      "linux-deb": "https://www.virustotal.com/gui/file/079d44ddbfdf6620a0dff8124cfcaef64004720b15ea49b7ce8d87c9050cce49",
+      "linux-rpm": "https://www.virustotal.com/gui/file/f81db12b5c484547e0616489532ed05c6f779dde69498b7d1db2d6a20350a798"
+    },
+    "sha256": {
+      "windows": "1813d0eb4ea85b68343f1f44a3c45a863eb21543afce87fa58f6626e73601492",
+      "macos": "4bc6161e2c9c975512ff1049e03327342e6345e6c1d3884fb82c2e114750fca7",
+      "linux": "0bf7e50bf27abedc9195e33cb3144f59b99849906d6a37a05b5638232d32a6cf",
+      "linux-deb": "079d44ddbfdf6620a0dff8124cfcaef64004720b15ea49b7ce8d87c9050cce49",
+      "linux-rpm": "f81db12b5c484547e0616489532ed05c6f779dde69498b7d1db2d6a20350a798"
+    },
+    "release_url": "https://github.com/raschild6/rasch-git-page/releases/tag/v1.1.0"
+  },
+  {
     "version": "1.0.12",
     "tag": "v1.0.12",
     "date": "2026-12-08",
