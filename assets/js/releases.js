@@ -29,7 +29,7 @@
 
   // Releases older than this version no longer have downloads (their
   // installers were removed from GitHub releases; the notes stay).
-  var DOWNLOADS_FROM = "1.0.12";
+  var DOWNLOADS_FROM = "1.1.0";
 
   function olderThan(tag, version) {
     var pa = String(tag).replace(/^v/i, "").split(/[.-]/);
