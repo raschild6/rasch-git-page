@@ -1,1 +1,20 @@
+# OS metadata
 .DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local configuration and secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Local build of the Pages workflow
+_site/

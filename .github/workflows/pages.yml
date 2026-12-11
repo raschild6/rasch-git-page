@@ -1,0 +1,58 @@
+# Publishes the site with GitHub Pages from an allow-list of public files
+# (the pages, assets, releases.json and its signature), so repository files
+# that are not part of the site are not served.
+#
+# Off until the maintainer switches Settings -> Pages -> Source to
+# "GitHub Actions" and sets the repository variable PAGES_FROM_ACTIONS=true
+# (Settings -> Secrets and variables -> Actions -> Variables). Until then
+# Pages keeps publishing the branch as before.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: vars.PAGES_FROM_ACTIONS == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Collect the public files
+        run: |
+          set -euo pipefail
+          mkdir _site
+          cp ./*.html favicon.ico sitemap.xml .nojekyll _site/
+          for f in releases.json releases.json.sig robots.txt; do
+            if [ -f "$f" ]; then cp "$f" _site/; fi
+          done
+          cp -R assets _site/
+          find _site -name '.DS_Store' -delete
+          ls -la _site
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

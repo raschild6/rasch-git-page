@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>How-to Guides — Rasch-Git</title>
   <meta name="description" content="Practical, example-driven guides for Rasch-Git: Action Scheduler, bulk management, toolbar buttons, Deep Search, external editors, interactive rebase, pull requests, worktrees, git-flow, signed commits, split view and bisect.">
@@ -14,10 +16,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261023">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261210">
 </head>
 <body>
   <header class="navbar">
@@ -335,16 +335,20 @@
  <li>The <strong>PULL REQUESTS</strong> section of the left panel shows each pull request with its review and checks state; right-click it to filter <em>Created by me</em>, <em>Review requested</em> or <em>Drafts</em>.</li>
  <li>Double-click a pull request to open it in the main view: <strong>Conversation</strong>, <strong>Commits</strong> and <strong>Files</strong>, with diffs in the app's own diff viewer.</li>
  <li>When your push's CI checks finish, the status bar tells you whether they passed. The selected commit's <strong>Checks</strong> row lists every check; <strong>Re-run Failed</strong> restarts the failed jobs.</li>
- <li><strong>Addressing comments:</strong> commit the changes on the same branch and push — the pull request updates by itself. Reply with <strong>Comment</strong>.</li>
+ <li><strong>Addressing comments:</strong> commit the changes on the same branch and push — the pull request updates by itself. Reply with <strong>Comment</strong>, or under a line comment with <strong>Reply</strong>, and <strong>Resolve Conversation</strong> once it is dealt with.</li>
 </ul>
-<figure class="shot"><a href="assets/screenshots/pr-view.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot: A pull request open in the app: conversation, commits and files"><img src="assets/screenshots/pr-view.png" alt="A pull request open in the app: conversation, commits and files" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>A pull request open in the app: conversation, commits and files</figcaption></figure>
+<figure class="shot"><a href="assets/screenshots/pr-view.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot: A pull request open in the app: header, reviewers and their verdict, labels, linked issues, checks and the merge box"><img src="assets/screenshots/pr-view.png" alt="A pull request open in the app: header, reviewers and their verdict, labels, linked issues, checks and the merge box" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>A pull request open in the app: header, reviewers and their verdict, labels, linked issues, checks and the merge box</figcaption></figure>
+
+<h3 class="guide-h" id="pr-line-review">Review a pull request line by line</h3>
+<ol class="steps"><li>Open the pull request and read the header and the side column: reviewers with their verdict, labels, linked issues and checks. At the end of the <strong>Conversation</strong>, the merge box says what is still missing.</li><li>Open <strong>Files</strong>. Pick a file in the tree; tick <strong>Viewed</strong> when you have read it (the "N of M viewed" count follows).</li><li>Click <strong>+</strong> next to a line — <span class="kbd">Shift</span>+click another line first for a range — and write your comment. <strong>Add Single Comment</strong> sends it at once; <strong>Start a Review</strong> keeps it with the others, and <strong>Suggest Change</strong> proposes replacement text.</li><li>Answer a thread with <strong>Reply</strong>, and close it with <strong>Resolve Conversation</strong>.</li><li>When you are done, click <strong>Finish Review…</strong> in the bar at the bottom: add a summary and choose <strong>Comment</strong>, <strong>Approve</strong> or <strong>Request Changes</strong> (GitLab has no <em>Request Changes</em>). <strong>Discard</strong> drops your pending comments instead; until you finish, they stay on your computer and nobody else sees them.</li><li>Need to change the pull request itself? The <strong>⋮</strong> menu closes or reopens it and switches it between draft and <em>Ready for Review</em>; the gear next to <em>Reviewers</em>, <em>Assignees</em> and <em>Labels</em> changes them.</li></ol>
+<figure class="shot"><a href="assets/screenshots/pr-review-comments.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot: Files: a thread under its line, a pending comment and the Finish Review bar"><img src="assets/screenshots/pr-review-comments.png" alt="Files: a thread under its line, a pending comment and the Finish Review bar" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Files: a thread under its line, a pending comment and the Finish Review bar</figcaption></figure>
 
 <h3 class="guide-h" id="pr-others">Review someone else's pull request</h3>
-<ol class="steps"><li>Open it from the list and read the <strong>Files</strong> tab.</li><li>Want to run it? <strong>Check Out</strong> brings it to a local branch — also when it comes from a fork. To keep your own work untouched, open that branch in a <a href="#worktrees">new worktree</a> instead.</li><li>Leave your verdict with <strong>Approve</strong>, <strong>Request Changes</strong> or <strong>Comment</strong>.</li></ol>
+<ol class="steps"><li>Open it from the list and read the <strong>Files</strong> tab; <a href="#pr-line-review">comment on single lines</a> as you go.</li><li>Want to run it? <strong>Check Out</strong> brings it to a local branch — also when it comes from a fork. To keep your own work untouched, open that branch in a <a href="#worktrees">new worktree</a> instead.</li><li>Leave your verdict with <strong>Approve</strong>, <strong>Request Changes</strong> or <strong>Comment</strong>.</li></ol>
 
 <h3 class="guide-h" id="pr-merge">Merge</h3>
 <p>When the pull request is approved and green, click <strong>Merge</strong> and choose <strong>Create a Merge Commit</strong>, <strong>Squash and Merge</strong> or <strong>Rebase and Merge</strong>, optionally deleting the branch. The merge happens on the server; fetch to see it in the graph.</p>
-<div class="callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div>In-app pull requests, CI status and issues are for GitHub and GitLab. Line-by-line review comments aren't available yet, and issues can be read and created but not edited or closed in the app — <em>Fixes #123</em> closes them when the change merges.</div></div>
+<div class="callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div>In-app pull requests, CI status and issues are for GitHub and GitLab. A merge request on GitLab has no <em>Request Changes</em> verdict. <em>Fixes #123</em> in the description closes an issue when the change merges.</div></div>
             <div class="chapter-footer"><a href="#rebase">&larr; Clean Up Your Branch</a><a href="#worktrees">Review Without Stashing &rarr;</a></div>
           </article>
           <article class="chapter guide" id="worktrees" aria-labelledby="worktrees-title">
@@ -604,7 +608,7 @@
 <ol class="steps"><li>Right-click your branch (in the sidebar or on its label in the graph) → <strong>Summarize Branch with AI</strong>. The base is found for you (develop for git-flow features, otherwise the remote's default branch); if there's none, you pick one.</li><li>The summary follows the repository's pull-request template when there is one. Click <strong>Copy as PR Description</strong>, or <strong>Create Pull Request…</strong> to open the dialog with the description filled in.</li><li>Already in <strong>Create Pull Request</strong>? Its <strong>Write with AI</strong> button does the same there.</li></ol>
 
 <h3 class="guide-h" id="ai-conflicts">Resolve conflicts faster</h3>
-<ol class="steps"><li>Open a conflicted file in the conflict editor and click <strong>AI Suggest</strong> (this conflict, or all conflicts in the file).</li><li>Each suggestion shows the lines, a short explanation and how confident the AI is. <strong>Accept</strong> puts them in the output, <strong>Accept and Edit</strong> also moves the cursor there, <strong>Reject</strong> keeps the conflict markers.</li><li>Check the output, then <strong>Save &amp; Mark Resolved</strong> as usual. Nothing is saved or staged by the AI.</li></ol>
+<ol class="steps"><li>Open a conflicted file in the conflict editor and click <strong>Resolve with AI</strong> (this conflict, or all conflicts in the file). Try <strong>Resolve Simple Conflicts</strong> first: it settles the obvious ones without AI.</li><li>Each suggestion shows the lines, a short explanation and how confident the AI is. <strong>Accept</strong> puts them in the output, <strong>Accept and Edit</strong> also moves the cursor there, <strong>Reject</strong> keeps the conflict markers.</li><li>Check the output, then <strong>Save &amp; Mark Resolved</strong> as usual. Nothing is saved or staged by the AI.</li></ol>
 
 <h3 class="guide-h" id="ai-search">Ask the history</h3>
 <ol class="steps"><li>Press <strong>Ctrl+F</strong> in the graph and click the wand at the left of the search field.</li><li>Type a question such as <em>when was the retry limit added?</em> and press <strong>Enter</strong>.</li><li>The AI turns the question into a search plan, which you see before it's sent (only your question and, if allowed, file names: no code). Git then searches your history on your computer.</li><li>Optionally the commits found are ranked with a second request. The matches are highlighted in the graph (▲ ▼ step through them), and a list shows each one with the reason. Nothing found? Try <strong>Broaden Search</strong> or <strong>Open in Deep Search</strong>.</li></ol>
@@ -688,7 +692,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=20261023"></script>
-  <script src="assets/js/chapters.js?v=20261023"></script>
+  <script src="assets/js/main.js?v=20261210"></script>
+  <script src="assets/js/chapters.js?v=20261210"></script>
 </body>
 </html>
